@@ -24,6 +24,10 @@
       --bad: #dc2626;
       --mid: #d97706;
       --good: #16a34a;
+      --star: #eab308;
+      --hard-bg: #fff7ed;
+      --hard-border: #fed7aa;
+      --hard-text: #9a3412;
       --note-bg: #ecfdf5;
       --note-text: #065f46;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
@@ -41,6 +45,10 @@
       --bad: #ef4444;
       --mid: #f59e0b;
       --good: #22c55e;
+      --star: #facc15;
+      --hard-bg: #431407;
+      --hard-border: #9a3412;
+      --hard-text: #fed7aa;
       --note-bg: #064e3b;
       --note-text: #d1fae5;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -59,11 +67,11 @@
     }
     .shell {
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       min-height: 100%;
       display: flex;
       flex-direction: column;
-      padding: 12px 16px 20px;
+      padding: 12px 16px 24px;
       gap: 14px;
     }
     header {
@@ -99,6 +107,136 @@
       box-shadow: var(--shadow);
     }
     .hidden { display: none !important; }
+
+    /* Schwere-Wörter-Schnellstart */
+    .hard-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--hard-bg);
+      border: 1px solid var(--hard-border);
+      color: var(--hard-text);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .hard-banner strong { display: block; font-size: 0.96rem; }
+    .hard-banner small { font-size: 0.78rem; opacity: 0.9; }
+    .btn-hard {
+      border: none;
+      border-radius: 12px;
+      background: var(--mid);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      min-height: 42px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-hard:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-hard:active:not(:disabled) { transform: scale(0.97); }
+
+    /* Lektionen- & Abschnitts-Auswahl */
+    .scope-block { margin-bottom: 14px; }
+    .scope-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .scope-title { font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 99px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 32px;
+    }
+    .chip-btn:active { transform: scale(0.97); }
+
+    .scope-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lesson-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .lesson-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+    }
+    .lesson-check-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-height: 28px;
+    }
+    .lesson-check-label input,
+    .sec-check-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .lesson-count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .expand-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      min-height: 32px;
+      white-space: nowrap;
+    }
+    .sec-list {
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      padding: 8px 12px 10px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 6px 12px;
+    }
+    .sec-check-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 4px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      min-height: 34px;
+    }
+    .sec-left { display: flex; align-items: center; gap: 8px; }
+    .sec-cnt { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -170,9 +308,10 @@
     }
     .match-info {
       text-align: center;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
-      margin: 14px 0 10px;
+      margin: 12px 0 10px;
+      line-height: 1.35;
     }
 
     /* Trainingsansicht */
@@ -186,7 +325,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 330px;
+      min-height: 340px;
       gap: 16px;
     }
     .card-top {
@@ -196,6 +335,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+    .card-top-right { display: flex; align-items: center; gap: 6px; }
     .badge {
       font-size: 0.76rem;
       font-weight: 700;
@@ -205,6 +345,26 @@
       color: var(--accent);
     }
     .badge.neutral { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+    .star-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 99px;
+      min-width: 36px;
+      height: 34px;
+      padding: 0 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .star-btn.active {
+      color: var(--star);
+      border-color: var(--star);
+      background: var(--card);
+    }
 
     .card-center {
       text-align: center;
@@ -215,7 +375,7 @@
       padding: 12px 4px;
     }
     .lang-tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
-    .word-main { font-size: clamp(1.55rem, 5vw, 2.2rem); font-weight: 800; line-height: 1.25; }
+    .word-main { font-size: clamp(1.5rem, 5vw, 2.15rem); font-weight: 800; line-height: 1.25; }
     .word-m { color: var(--masc); }
     .word-f { color: var(--fem); }
     .ipa { font-size: 0.96rem; color: var(--muted); font-family: "Segoe UI", system-ui, sans-serif; }
@@ -334,7 +494,7 @@
     }
     .modal {
       width: 100%;
-      max-width: 600px;
+      max-width: 620px;
       max-height: 88vh;
       background: var(--card);
       border: 1px solid var(--border);
@@ -400,6 +560,7 @@
       border-bottom: 1px solid var(--border);
     }
     .vlist-item small { color: var(--muted); display: block; }
+    .vlist-actions { display: flex; gap: 6px; align-items: center; }
     .file-label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
     .file-label input { display: none; }
     .custom-item {
@@ -429,22 +590,36 @@
 
     <!-- START / SETUP -->
     <main id="viewSetup" class="panel">
+      <!-- Lektionsübergreifende schwere Wörter -->
+      <div id="hardBanner" class="hard-banner">
+        <div>
+          <strong>★ Schwere Wörter (<span id="hardCount">0</span>)</strong>
+          <small>Alle Lektionen · Box 1, Fehler &amp; gemerkte ★</small>
+        </div>
+        <button id="btnStartHard" class="btn-hard">Üben</button>
+      </div>
+
+      <!-- Mehrfach-Auswahl Lektionen & Unterteilungen -->
+      <div class="scope-block">
+        <div class="scope-head">
+          <span class="scope-title">Lektionen &amp; Unterteilungen wählen</span>
+          <div class="chip-row">
+            <button id="btnSelMain" class="chip-btn" type="button">Hauptlektionen</button>
+            <button id="btnSelAll" class="chip-btn" type="button">Alle</button>
+            <button id="btnSelNone" class="chip-btn" type="button">Leeren</button>
+          </div>
+        </div>
+        <div id="scopeTree" class="scope-tree"></div>
+      </div>
+
       <div class="grid-2">
         <label class="field">
-          Lektion
-          <select id="selLesson"></select>
-        </label>
-        <label class="field">
-          Abschnitt
-          <select id="selSection"></select>
-        </label>
-        <label class="field">
-          Auswahl
+          Auswahl im Pool
           <select id="selFilter">
             <option value="all">Alle (priorisiert)</option>
             <option value="hard">Nur neue &amp; schwierige (Box 0–2)</option>
             <option value="new">Nur neue (Box 0)</option>
-            <option value="box1">Nur „Nochmal“ (Box 1)</option>
+            <option value="problem">Nur schwere / ★</option>
           </select>
         </label>
         <label class="field">
@@ -460,6 +635,7 @@
           <select id="selCount">
             <option value="10">10 Karten</option>
             <option value="20" selected>20 Karten</option>
+            <option value="30">30 Karten</option>
             <option value="999">Alle passenden</option>
           </select>
         </label>
@@ -490,7 +666,7 @@
 
       <div style="display:flex; flex-direction:column; gap:10px;">
         <button id="btnStart" class="btn-primary">Training starten</button>
-        <button id="btnList" class="btn-secondary">Vokabelliste ansehen</button>
+        <button id="btnList" class="btn-secondary">Vokabelliste der Auswahl ansehen</button>
       </div>
     </main>
 
@@ -507,7 +683,10 @@
       <div class="panel flashcard">
         <div class="card-top">
           <span id="badgeSection" class="badge">Entrée</span>
-          <span id="badgeBox" class="badge neutral">Neu</span>
+          <div class="card-top-right">
+            <span id="badgeBox" class="badge neutral">Neu</span>
+            <button id="btnStarCard" class="star-btn" title="Als schweres Wort merken (Taste S)">☆</button>
+          </div>
         </div>
 
         <div class="card-center">
@@ -542,7 +721,7 @@
             <button id="btnUnsure" class="rate-btn rate-mid">Unsicher<small>Box bleibt</small></button>
             <button id="btnGood" class="rate-btn rate-good">Gewusst<small>Box hoch</small></button>
           </div>
-          <div class="kbd-hint">Tasten: Leertaste = Auflösen · 1/2/3 = Bewerten · V = Wort · B = Beispiel · U = Übersetzung</div>
+          <div class="kbd-hint">Tasten: Leertaste = Auflösen · 1/2/3 = Bewerten · V = Wort · B = Beispiel · U = Übersetzung · S = ★</div>
         </div>
       </div>
     </section>
@@ -595,7 +774,7 @@
 
         <div id="paneBackup" class="hidden">
           <p style="margin:0; color:var(--muted); line-height:1.45;">
-            Lernstand und importierte Lektionen liegen lokal in diesem Browser. Über Export/Import kannst du den Stand zwischen PC, iPhone und iPad übertragen.
+            Lernstand, gemerkte Wörter (★) und importierte Lektionen liegen lokal in diesem Browser. Über Export/Import lässt sich der Stand zwischen PC, iPhone und iPad übertragen.
           </p>
           <div class="row-wrap">
             <button id="btnExportBackup" class="btn-secondary">⬇ Backup speichern</button>
@@ -605,7 +784,7 @@
             </label>
           </div>
           <hr style="width:100%; border:none; border-top:1px solid var(--border);">
-          <button id="btnResetProgress" class="btn-secondary" style="color:var(--bad); border-color:var(--bad);">Lernstand zurücksetzen</button>
+          <button id="btnResetProgress" class="btn-secondary" style="color:var(--bad); border-color:var(--bad);">Lernstand &amp; ★ zurücksetzen</button>
           <div id="backupMsg" class="msg"></div>
         </div>
       </div>
@@ -613,12 +792,13 @@
   </div>
 
   <script>
-    const BUILTIN_LESSONS = [{"id": "lecon_02", "title": "Leçon 2", "language": "fr-FR", "sections": ["Entrée", "Atelier A"], "cards": [{"id": "l02_001", "section": "Entrée", "fr": "chez", "ipa": "[ʃe]", "de": "bei"}, {"id": "l02_002", "section": "Entrée", "fr": "un quartier", "g": "m", "ipa": "[ɛ̃kaʁtje]", "de": "ein (Stadt-)Viertel", "ex": "Les Batignolles, c'est mon quartier.", "ex_de": "Les Batignolles, das ist mein Viertel.", "note": "[kaʁtje] Achte auf die Aussprache!"}, {"id": "l02_003", "section": "Entrée", "fr": "un endroit préféré", "g": "m", "ipa": "[ɛ̃nɑ̃dʁwapʁefeʁe]", "de": "ein Lieblingsort", "ex": "La boulangerie Mercier, c'est mon endroit préféré.", "ex_de": "Die Bäckerei Mercier, das ist mein Lieblingsort."}, {"id": "l02_004", "section": "Entrée", "fr": "après", "ipa": "[apʁɛ]", "de": "nach; danach"}, {"id": "l02_005", "section": "Entrée", "fr": "le skate", "g": "m", "ipa": "[ləskɛt]", "de": "das Skateboardfahren; das Skateboard", "ex": "Le skate, c'est cool !", "ex_de": "Skateboardfahren ist cool!"}, {"id": "l02_006", "section": "Entrée", "fr": "ou", "ipa": "[u]", "de": "oder", "note": "Gleiche Aussprache: ou = »oder«, où = »wo«"}, {"id": "l02_007", "section": "Entrée", "fr": "ou bien", "ipa": "[ubjɛ̃]", "de": "oder auch"}, {"id": "l02_008", "section": "Entrée", "fr": "un centre commercial", "g": "m", "ipa": "[ɛ̃sɑ̃tʁ(ə)kɔmɛʁsjal]", "de": "ein Einkaufszentrum", "ex": "Dans notre quartier, il y a un centre commercial.", "ex_de": "In unserem Viertel gibt es ein Einkaufszentrum."}, {"id": "l02_009", "section": "Entrée", "fr": "un magasin", "g": "m", "ipa": "[ɛ̃magazɛ̃]", "de": "ein Geschäft", "ex": "Mon père a un magasin.", "ex_de": "Mein Vater hat ein Geschäft."}, {"id": "l02_010", "section": "Entrée", "fr": "un cinéma (fam.: un ciné)", "fr_tts": "un cinéma", "g": "m", "ipa": "[ɛ̃sinema]", "de": "ein Kino", "note": "(E) cinema"}, {"id": "l02_011", "section": "Entrée", "fr": "souvent", "ipa": "[suvɑ̃]", "de": "oft"}, {"id": "l02_012", "section": "Entrée", "fr": "un restaurant", "g": "m", "ipa": "[ɛ̃ʁɛstɔʁɑ̃]", "de": "ein Restaurant", "ex": "Dans la rue Truffaut, il y a un restaurant.", "ex_de": "In der Rue Truffaut gibt es ein Restaurant."}, {"id": "l02_013", "section": "Entrée", "fr": "C'est chez moi.", "ipa": "[sɛʃemwa]", "de": "Das ist mein Zuhause.; Da wohne ich."}, {"id": "l02_014", "section": "Entrée", "fr": "entrer", "ipa": "[ɑ̃tʁe]", "de": "eintreten; hereinkommen"}, {"id": "l02_015", "section": "Entrée", "fr": "un lit", "g": "m", "ipa": "[ɛ̃li]", "de": "ein Bett"}, {"id": "l02_016", "section": "Entrée", "fr": "une armoire", "g": "f", "ipa": "[ynaʁmwaʁ]", "de": "ein Schrank; ein Kasten"}, {"id": "l02_017", "section": "Entrée", "fr": "un bureau", "g": "m", "ipa": "[ɛ̃byʁo]", "de": "hier: ein Schreibtisch", "ex": "Dans la chambre de Maxime et Enzo, il y a deux lits, deux armoires et deux bureaux.", "ex_de": "Im Zimmer von Maxime und Enzo stehen zwei Betten, zwei Schränke und zwei Schreibtische.", "note": "Nomen auf »-eau« bilden den Plural mit »-x«: un bureau – des bureaux"}, {"id": "l02_018", "section": "Entrée", "fr": "habiter", "ipa": "[abite]", "de": "wohnen", "ex": "J'habite à Paris.", "ex_de": "Ich wohne in Paris.", "note": "(L) habitare"}, {"id": "l02_019", "section": "Entrée", "fr": "un appartement", "g": "m", "ipa": "[ɛ̃napaʁtəmɑ̃]", "de": "eine Wohnung", "ex": "Voilà mon appartement. On entre ?", "ex_de": "Hier ist meine Wohnung. Gehen wir rein?", "note": "(F) appartement; (E) apartment"}, {"id": "l02_020", "section": "Entrée", "fr": "une pièce", "g": "f", "ipa": "[ynpjɛs]", "de": "ein Zimmer", "ex": "La famille Mercier habite dans un appartement de quatre pièces.", "ex_de": "Familie Mercier wohnt in einer Vierzimmerwohnung.", "note": "Allgemeines Wort für „Zimmer“ ist une pièce. In einer „chambre“ steht immer ein Bett."}, {"id": "l02_021", "section": "Entrée", "fr": "une chambre", "g": "f", "ipa": "[ynʃɑ̃bʁ]", "de": "ein Schlafzimmer", "note": "Allgemeines Wort für „Zimmer“ ist une pièce. In einer „chambre“ steht immer ein Bett."}, {"id": "l02_022", "section": "Entrée", "fr": "un enfant", "g": "m", "ipa": "[ɛ̃nɑ̃fɑ̃]", "de": "ein Kind", "ex": "J'ai deux enfants.", "ex_de": "Ich habe zwei Kinder.", "note": "Achte auf die Bindung: deux‿enfants [døzɑ̃fɑ̃] · (L) infans"}, {"id": "l02_023", "section": "Entrée", "fr": "une salle de bains", "g": "f", "ipa": "[ynsaldəbɛ̃]", "de": "ein Badezimmer"}, {"id": "l02_024", "section": "Entrée", "fr": "les toilettes (f., pl.)", "fr_tts": "les toilettes", "g": "f", "ipa": "[letwalɛt]", "de": "die Toilette", "ex": "Où sont les toilettes, s'il vous plaît ?", "ex_de": "Wo sind die Toiletten, bitte?"}, {"id": "l02_025", "section": "Entrée", "fr": "un salon", "g": "m", "ipa": "[ɛ̃salɔ̃]", "de": "ein Wohnzimmer", "ex": "Célia est dans le salon.", "ex_de": "Célia ist im Wohnzimmer."}, {"id": "l02_026", "section": "Entrée", "fr": "les parents (m., pl.)", "fr_tts": "les parents", "g": "m", "ipa": "[lepaʁɑ̃]", "de": "die Eltern", "ex": "C'est la chambre de mes parents.", "ex_de": "Das ist das Schlafzimmer meiner Eltern.", "note": "(E) parents; (L) parentes"}, {"id": "l02_027", "section": "Entrée", "fr": "une cuisine", "g": "f", "ipa": "[ynkɥizin]", "de": "eine Küche"}, {"id": "l02_028", "section": "Atelier A", "fr": "un matin", "g": "m", "ipa": "[ɛ̃matɛ̃]", "de": "ein Morgen"}, {"id": "l02_029", "section": "Atelier A", "fr": "chercher qn/qc", "fr_tts": "chercher", "ipa": "[ʃɛʁʃe]", "de": "jdn./etw. suchen", "ex": "Je cherche mon portable.", "ex_de": "Ich suche mein Handy."}, {"id": "l02_030", "section": "Atelier A", "fr": "quelque chose", "ipa": "[kɛlkəʃoz]", "de": "etwas", "note": "Abkürzung: qc"}, {"id": "l02_031", "section": "Atelier A", "fr": "travailler", "ipa": "[tʁavaje]", "de": "arbeiten", "ex": "Maxime et moi, on travaille pour l'école.", "ex_de": "Maxime und ich arbeiten für die Schule.", "note": "On bedeutet »man«, in der Umgangssprache auch »wir«."}, {"id": "l02_032", "section": "Atelier A", "fr": "aujourd'hui", "ipa": "[oʒuʁdɥi]", "de": "heute", "ex": "Aujourd'hui, j'ai rendez-vous avec Alice.", "ex_de": "Heute bin ich mit Alice verabredet."}, {"id": "l02_033", "section": "Atelier A", "fr": "une commande", "g": "f", "ipa": "[ynkɔmɑ̃d]", "de": "eine Bestellung", "ex": "J'ai une commande pour monsieur Mercier.", "ex_de": "Ich habe eine Bestellung für Herrn Mercier."}, {"id": "l02_034", "section": "Atelier A", "fr": "une sœur", "g": "f", "ipa": "[ynsœʁ]", "de": "eine Schwester", "ex": "Lucie est la sœur de Maxime.", "ex_de": "Lucie ist die Schwester von Maxime."}, {"id": "l02_035", "section": "Atelier A", "fr": "saouler (fam.)", "fr_tts": "saouler", "ipa": "[sule]", "de": "nerven (ugs.)", "ex": "Tu saoules !", "ex_de": "Du nervst!"}, {"id": "l02_036", "section": "Atelier A", "fr": "des lunettes (f., pl.)", "fr_tts": "des lunettes", "g": "f", "ipa": "[delynɛt]", "de": "eine Brille", "ex": "Mon père cherche toujours ses lunettes.", "ex_de": "Mein Vater sucht immer seine Brille.", "note": "(F) des lunettes (D) eine Brille"}, {"id": "l02_037", "section": "Atelier A", "fr": "arrêter", "ipa": "[aʁɛte]", "de": "aufhören"}, {"id": "l02_038", "section": "Atelier A", "fr": "une mère", "g": "f", "ipa": "[ynmɛʁ]", "de": "eine Mutter"}, {"id": "l02_039", "section": "Atelier A", "fr": "arriver", "ipa": "[aʁive]", "de": "kommen; ankommen", "ex": "Lucie arrive.", "ex_de": "Lucie kommt (an).", "note": "(E) to arrive"}, {"id": "l02_040", "section": "Atelier A", "fr": "Est-ce que… ?", "fr_tts": "Est-ce que", "ipa": "[ɛskə]", "de": "Frageformel", "ex": "Est-ce que vous avez des enfants ?", "ex_de": "Haben Sie Kinder?"}, {"id": "l02_041", "section": "Atelier A", "fr": "On y va !", "ipa": "[ɔ̃niva]", "de": "Gehen wir!; Auf geht's!"}, {"id": "l02_042", "section": "Atelier A", "fr": "tout", "ipa": "[tu]", "de": "alles", "ex": "Vous avez tout ?", "ex_de": "Haben Sie alles? / Habt ihr alles?"}, {"id": "l02_043", "section": "Atelier A", "fr": "un frère", "g": "m", "ipa": "[ɛ̃fʁɛʁ]", "de": "ein Bruder", "note": "Wortfeld: une famille, les parents, une mère, un père, un enfant, une sœur"}, {"id": "l02_044", "section": "Atelier A", "fr": "Je ne sais pas.", "ipa": "[ʒən(ə)sɛpa]", "de": "Keine Ahnung.; Ich weiß (es) nicht."}, {"id": "l02_045", "section": "Atelier A", "fr": "Zut ! (fam.)", "fr_tts": "Zut !", "ipa": "[zyt]", "de": "Mist! (ugs.)"}, {"id": "l02_046", "section": "Atelier A", "fr": "sur", "ipa": "[syʁ]", "de": "auf; über", "ex": "– Où est mon portable ? – Sur la table.", "ex_de": "– Wo ist mein Handy? – Auf dem Tisch."}, {"id": "l02_047", "section": "Atelier A", "fr": "un garçon", "g": "m", "ipa": "[ɛ̃gaʁsɔ̃]", "de": "ein Junge; ein Bub", "ex": "Maxime est un garçon sympa.", "ex_de": "Maxime ist ein netter Junge."}, {"id": "l02_048", "section": "Atelier A", "fr": "être en retard", "ipa": "[ɛtʁɑ̃ʁətaʁ]", "de": "zu spät kommen; spät dran sein", "ex": "Je suis en retard. Pardon.", "ex_de": "Ich bin zu spät. Entschuldigung."}, {"id": "l02_049", "section": "Atelier A", "fr": "Qu'est-ce que… ?", "fr_tts": "Qu'est-ce que", "ipa": "[kɛskə]", "de": "Was …?", "ex": "Qu'est-ce que vous cherchez ?", "ex_de": "Was suchen Sie? / Was sucht ihr?"}, {"id": "l02_050", "section": "Atelier A", "fr": "maman (f.)", "fr_tts": "maman", "g": "f", "ipa": "[mamɑ̃]", "de": "Mama; Mutti"}, {"id": "l02_051", "section": "Atelier A", "fr": "regarder qc", "fr_tts": "regarder", "ipa": "[ʁəgaʁde]", "de": "etw. betrachten; etw. ansehen; etw. anschauen", "ex": "Yassine regarde un film avec Célia.", "ex_de": "Yassine schaut mit Célia einen Film."}, {"id": "l02_052", "section": "Atelier A", "fr": "sous", "ipa": "[su]", "de": "unter"}, {"id": "l02_053", "section": "Atelier A", "fr": "trouver qc", "fr_tts": "trouver", "ipa": "[tʁuve]", "de": "etw. finden", "ex": "Dans un centre commercial, on trouve tout.", "ex_de": "In einem Einkaufszentrum findet man alles."}, {"id": "l02_054", "section": "Atelier A", "fr": "une clé", "g": "f", "ipa": "[ynkle]", "de": "ein Schlüssel", "ex": "Où sont mes clés ?", "ex_de": "Wo sind meine Schlüssel?"}]}];
-    const BUILD_VERSION = "4cab6acf";
+    const BUILTIN_LESSONS = [{"id": "lecon_01", "title": "Leçon 1", "language": "fr-FR", "sections": ["Entrée", "Atelier A", "Atelier B", "Wochentage & Monate", "Zahlen 0–31", "Dico: Schule", "Dico: Tiere", "Dico: Musik"], "cards": [{"id": "l01_001", "section": "Entrée", "fr": "une entrée", "g": "f", "ipa": "[ynɑ̃tʁe]", "de": "ein Eingang"}, {"id": "l01_002", "section": "Entrée", "fr": "et", "ipa": "[e]", "de": "und"}, {"id": "l01_003", "section": "Entrée", "fr": "Salut ! (fam.)", "fr_tts": "Salut !", "ipa": "[saly]", "de": "Hallo!; Servus!", "note": "Mit „Salut !“ begrüßen und verabschieden sich Freunde untereinander. Dabei ist ein angedeuteter Kuss („une bise“ [ynbiz]) auf beide Wangen üblich."}, {"id": "l01_004", "section": "Entrée", "fr": "Ça va ?", "ipa": "[sava]", "de": "Wie geht's?", "note": "Der kleine Haken unter dem c heißt cédille [sedij] und zeigt an, dass »ç« als [s] gesprochen wird."}, {"id": "l01_005", "section": "Entrée", "fr": "bien (adv.)", "fr_tts": "bien", "ipa": "[bjɛ̃]", "de": "gut"}, {"id": "l01_006", "section": "Entrée", "fr": "merci", "ipa": "[mɛʁsi]", "de": "danke"}, {"id": "l01_007", "section": "Entrée", "fr": "Et toi ?", "ipa": "[etwa]", "de": "Und du?", "ex": "– Et toi, ça va ? – Oui, ça va bien, merci.", "ex_de": "– Und dir, geht es dir gut? – Ja, mir geht es gut, danke."}, {"id": "l01_008", "section": "Entrée", "fr": "super (inv.)", "fr_tts": "super", "ipa": "[sypɛʁ]", "de": "super; toll", "note": "Achte auf die Betonung · (F) super (D) super"}, {"id": "l01_009", "section": "Entrée", "fr": "À plus ! (fam.)", "fr_tts": "À plus !", "ipa": "[aplys]", "de": "Bis später!"}, {"id": "l01_010", "section": "Entrée", "fr": "Bonjour !", "ipa": "[bɔ̃ʒuʁ]", "de": "Guten Tag!", "note": "Mit „Bonjour (madame/monsieur) !“ begrüßt man Erwachsene oder Personen, die man nicht so gut kennt."}, {"id": "l01_011", "section": "Entrée", "fr": "Je m'appelle", "ipa": "[ʒəmapɛl]", "de": "ich heiße", "ex": "Bonjour ! Je m'appelle Alice.", "ex_de": "Guten Tag! Ich heiße Alice.", "note": "(L) appellare"}, {"id": "l01_012", "section": "Entrée", "fr": "moi", "ipa": "[mwa]", "de": "ich (betont)"}, {"id": "l01_013", "section": "Entrée", "fr": "Moi, c'est …", "fr_tts": "Moi, c'est", "ipa": "[mwasɛ]", "de": "Ich bin …", "ex": "Moi, c'est Maxime.", "ex_de": "Ich bin Maxime."}, {"id": "l01_014", "section": "Entrée", "fr": "Au revoir !", "ipa": "[oʁəvwaʁ]", "de": "Auf Wiedersehen!", "note": "↔ Bonjour · Von Erwachsenen oder Personen, die man nicht so gut kennt, verabschiedet man sich mit „Au revoir (madame/monsieur) !“"}, {"id": "l01_015", "section": "Entrée", "fr": "oui", "ipa": "[wi]", "de": "ja"}, {"id": "l01_016", "section": "Atelier A", "fr": "Bienvenue !", "ipa": "[bjɛ̃v(ə)ny]", "de": "Willkommen!", "ex": "Bienvenue à Paris !", "ex_de": "Willkommen in Paris!"}, {"id": "l01_017", "section": "Atelier A", "fr": "en", "ipa": "[ɑ̃]", "de": "in", "ex": "Bienvenue en France !", "ex_de": "Willkommen in Frankreich!"}, {"id": "l01_018", "section": "Atelier A", "fr": "une adresse", "g": "f", "ipa": "[ynadʁɛs]", "de": "eine Adresse"}, {"id": "l01_019", "section": "Atelier A", "fr": "une banane", "g": "f", "ipa": "[ynbanan]", "de": "eine Banane"}, {"id": "l01_020", "section": "Atelier A", "fr": "un bonbon", "g": "m", "ipa": "[ɛ̃bɔ̃bɔ̃]", "de": "ein Bonbon"}, {"id": "l01_021", "section": "Atelier A", "fr": "un bus", "g": "m", "ipa": "[ɛ̃bys]", "de": "ein Bus"}, {"id": "l01_022", "section": "Atelier A", "fr": "un café", "g": "m", "ipa": "[ɛ̃kafe]", "de": "ein Kaffee; ein Café"}, {"id": "l01_023", "section": "Atelier A", "fr": "un croissant", "g": "m", "ipa": "[ɛ̃kʁwasɑ̃]", "de": "ein Croissant"}, {"id": "l01_024", "section": "Atelier A", "fr": "une famille", "g": "f", "ipa": "[ynfamij]", "de": "eine Familie"}, {"id": "l01_025", "section": "Atelier A", "fr": "un film", "g": "m", "ipa": "[ɛ̃film]", "de": "ein Film"}, {"id": "l01_026", "section": "Atelier A", "fr": "un groupe", "g": "m", "ipa": "[ɛ̃gʁup]", "de": "eine Gruppe; eine Band", "note": "(F) un groupe (D) eine Gruppe"}, {"id": "l01_027", "section": "Atelier A", "fr": "une guitare", "g": "f", "ipa": "[yngitaʁ]", "de": "eine Gitarre"}, {"id": "l01_028", "section": "Atelier A", "fr": "un numéro", "g": "m", "ipa": "[ɛ̃nymeʁo]", "de": "eine Nummer"}, {"id": "l01_029", "section": "Atelier A", "fr": "une orange", "g": "f", "ipa": "[ynɔʁɑ̃ʒ]", "de": "eine Orange"}, {"id": "l01_030", "section": "Atelier A", "fr": "un parc", "g": "m", "ipa": "[ɛ̃paʁk]", "de": "ein Park", "note": "(F) parc (D) Park (E) park"}, {"id": "l01_031", "section": "Atelier A", "fr": "un pull (fam.)", "fr_tts": "un pull", "g": "m", "ipa": "[ɛ̃pyl]", "de": "ein Pulli (ugs.)"}, {"id": "l01_032", "section": "Atelier A", "fr": "une salade", "g": "f", "ipa": "[ynsalad]", "de": "ein Salat", "note": "(F) une salade (D) ein Salat"}, {"id": "l01_033", "section": "Atelier A", "fr": "une tomate", "g": "f", "ipa": "[yntɔmat]", "de": "eine Tomate"}, {"id": "l01_034", "section": "Atelier A", "fr": "Qu'est-ce que c'est ?", "ipa": "[kɛskəsɛ]", "de": "Was ist das?"}, {"id": "l01_035", "section": "Atelier A", "fr": "c'est …", "fr_tts": "c'est", "ipa": "[sɛ]", "de": "das ist …", "ex": "– Qu'est-ce que c'est ? – C'est une banane.", "ex_de": "– Was ist das? – Das ist eine Banane."}, {"id": "l01_036", "section": "Atelier A", "fr": "un sac", "g": "m", "ipa": "[ɛ̃sak]", "de": "eine Tasche"}, {"id": "l01_037", "section": "Atelier A", "fr": "être dans la lune", "ipa": "[ɛtʁdɑ̃lalyn]", "de": "zerstreut sein", "ex": "– Je suis parfois dans la lune. – Pourquoi ?", "ex_de": "– Ich bin manchmal zerstreut. – Warum?"}, {"id": "l01_038", "section": "Atelier A", "fr": "être", "ipa": "[ɛtʁ]", "de": "sein", "note": "Wo befindet sich etwas oder jemand? Beispiel: La boulangerie Mercier est dans la rue de Lévis."}, {"id": "l01_039", "section": "Atelier A", "fr": "de/d'", "fr_tts": "de", "canon": "de_von", "ipa": "[də]", "de": "von"}, {"id": "l01_040", "section": "Atelier A", "fr": "être : je suis, tu es, il/elle/on est", "fr_tts": "être : je suis, tu es, il est, elle est, on est", "canon": "etre_sg", "ipa": "", "de": "sein (Singular: ich bin, du bist, er/sie/man ist)"}, {"id": "l01_041", "section": "Atelier A", "fr": "là", "ipa": "[la]", "de": "da; hier", "ex": "Le sac de Maxime est là.", "ex_de": "Die Tasche von Maxime ist da."}, {"id": "l01_042", "section": "Atelier A", "fr": "Pardon.", "ipa": "[paʁdɔ̃]", "de": "Entschuldigung.", "ex": "Pardon madame.", "ex_de": "Entschuldigung, gnädige Frau / Frau …", "note": "(E) pardon"}, {"id": "l01_043", "section": "Atelier A", "fr": "monsieur …", "fr_tts": "monsieur", "ipa": "[məsjø]", "de": "Herr …"}, {"id": "l01_044", "section": "Atelier A", "fr": "pour", "ipa": "[puʁ]", "de": "für"}, {"id": "l01_045", "section": "Atelier A", "fr": "un cours", "g": "m", "ipa": "[ɛ̃kuʁ]", "de": "ein Kurs; eine Unterrichtsstunde", "note": "(E) course"}, {"id": "l01_046", "section": "Atelier A", "fr": "un cours de guitare", "g": "m", "ipa": "[ɛ̃kuʁdəgitaʁ]", "de": "ein Gitarrenkurs", "ex": "Le cours de guitare avec Samira est super.", "ex_de": "Der Gitarrenkurs mit Samira ist super."}, {"id": "l01_047", "section": "Atelier A", "fr": "alors", "ipa": "[alɔʁ]", "de": "also"}, {"id": "l01_048", "section": "Atelier A", "fr": "le mercredi", "g": "m", "ipa": "[ləmɛʁkʁədi]", "de": "mittwochs", "note": "mercredi (ohne Artikel): am Mittwoch · le mercredi (mit bestimmtem Artikel): mittwochs"}, {"id": "l01_049", "section": "Atelier A", "fr": "il y a", "ipa": "[ilja]", "de": "es gibt", "ex": "Dans la rue de Lévis, il y a une boulangerie.", "ex_de": "In der Rue de Lévis gibt es eine Bäckerei.", "note": "il y a = Was oder wer befindet sich an einem Ort? (Gegensatz zu être = Wo befindet sich etwas/jemand?)"}, {"id": "l01_050", "section": "Atelier A", "fr": "avec", "ipa": "[avɛk]", "de": "mit"}, {"id": "l01_051", "section": "Atelier A", "fr": "le samedi", "g": "m", "ipa": "[ləsamdi]", "de": "samstags", "ex": "Le samedi, il y a un cours avec monsieur Legrand.", "ex_de": "Samstags gibt es einen Kurs mit Herrn Legrand."}, {"id": "l01_052", "section": "Atelier A", "fr": "cool (fam.)", "fr_tts": "cool", "ipa": "[kul]", "de": "cool (ugs.)", "ex": "C'est cool.", "ex_de": "Das ist cool."}, {"id": "l01_053", "section": "Atelier A", "fr": "aussi", "ipa": "[osi]", "de": "auch"}, {"id": "l01_054", "section": "Atelier A", "fr": "d'accord !", "ipa": "[dakɔʁ]", "de": "einverstanden; o.k.", "ex": "Je suis d'accord. Toi aussi ?", "ex_de": "Ich bin einverstanden. Du auch?"}, {"id": "l01_055", "section": "Atelier A", "fr": "euh …", "fr_tts": "euh", "ipa": "[ø]", "de": "äh …"}, {"id": "l01_056", "section": "Atelier A", "fr": "encore", "ipa": "[ɑ̃kɔʁ]", "de": "noch"}, {"id": "l01_057", "section": "Atelier A", "fr": "une place", "g": "f", "ipa": "[ynplas]", "de": "ein Platz", "ex": "Il y a encore une place pour le cours de guitare.", "ex_de": "Es gibt noch einen Platz für den Gitarrenkurs."}, {"id": "l01_058", "section": "Atelier A", "fr": "Comment ?", "ipa": "[kɔmɑ̃]", "de": "Wie? (Fragewort)"}, {"id": "l01_059", "section": "Atelier A", "fr": "Tu t'appelles comment ?", "ipa": "[tytapɛlkɔmɑ̃]", "de": "Wie heißt du?"}, {"id": "l01_060", "section": "Atelier A", "fr": "C'est bon.", "ipa": "[sɛbɔ̃]", "de": "Das ist o.k."}, {"id": "l01_061", "section": "Atelier A", "fr": "dix", "ipa": "[dis]", "de": "zehn"}, {"id": "l01_062", "section": "Atelier A", "fr": "une minute", "g": "f", "ipa": "[ynminyt]", "de": "eine Minute"}, {"id": "l01_063", "section": "Atelier A", "fr": "plus tard", "ipa": "[plytaʁ]", "de": "später"}, {"id": "l01_064", "section": "Atelier A", "fr": "une maison", "g": "f", "ipa": "[ynmɛzɔ̃]", "de": "ein Haus"}, {"id": "l01_065", "section": "Atelier A", "fr": "à la maison", "ipa": "[alamɛzɔ̃]", "de": "zu Hause; nach Hause", "ex": "Maxime est à la maison.", "ex_de": "Maxime ist zu Hause."}, {"id": "l01_066", "section": "Atelier A", "fr": "avoir", "ipa": "[avwaʁ]", "de": "haben"}, {"id": "l01_067", "section": "Atelier A", "fr": "avoir : j'ai, tu as, il a, elle a, on a", "fr_tts": "avoir : j'ai, tu as, il a, elle a, on a", "canon": "avoir_sg", "ipa": "[ʒe], [tya], [ila], [ɛla], [ɔ̃na]", "de": "haben (Singular: ich habe, du hast, er/sie/man hat)"}, {"id": "l01_068", "section": "Atelier A", "fr": "un problème", "g": "m", "ipa": "[ɛ̃pʁɔblɛm]", "de": "ein Problem", "ex": "Tu as un problème ?", "ex_de": "Hast du ein Problem?"}, {"id": "l01_069", "section": "Atelier A", "fr": "Tiens !", "ipa": "[tjɛ̃]", "de": "Schau mal!; Na, sowas!"}, {"id": "l01_070", "section": "Atelier A", "fr": "dans", "ipa": "[dɑ̃]", "de": "in"}, {"id": "l01_071", "section": "Atelier A", "fr": "un porte-monnaie / des porte-monnaies", "fr_tts": "un porte-monnaie, des porte-monnaies", "g": "m", "ipa": "[ɛ̃pɔʁtmɔnɛ / depɔʁtmɔnɛ]", "de": "eine Geldbörse; eine Brieftasche", "ex": "Dans le sac de Maxime, il y a un porte-monnaie.", "ex_de": "In Maximes Tasche ist eine Geldbörse."}, {"id": "l01_072", "section": "Atelier A", "fr": "un nom", "g": "m", "ipa": "[ɛ̃nɔ̃]", "de": "ein Name", "note": "(L) nomen"}, {"id": "l01_073", "section": "Atelier A", "fr": "l'âge (m.)", "fr_tts": "l'âge", "g": "m", "ipa": "[laʒ]", "de": "das Alter", "note": "(E) age"}, {"id": "l01_074", "section": "Atelier A", "fr": "Tu as quel âge ?", "ipa": "[tyakɛlaʒ]", "de": "Wie alt bist du?"}, {"id": "l01_075", "section": "Atelier A", "fr": "un an", "g": "m", "ipa": "[ɛ̃nɑ̃]", "de": "ein Jahr", "note": "(L) annus"}, {"id": "l01_076", "section": "Atelier A", "fr": "J'ai 14 ans.", "ipa": "[ʒekatɔʁzɑ̃]", "de": "Ich bin 14 Jahre alt.", "note": "(F) J'ai 14 ans. (D) Ich bin 14 Jahre alt."}, {"id": "l01_077", "section": "Atelier A", "fr": "un anniversaire", "g": "m", "ipa": "[ɛ̃nanivɛʁsɛʁ]", "de": "ein Geburtstag", "note": "(L) anniversarius"}, {"id": "l01_078", "section": "Atelier A", "fr": "septembre (m.)", "fr_tts": "septembre", "g": "m", "ipa": "[sɛptɑ̃bʁ]", "de": "September"}, {"id": "l01_079", "section": "Atelier A", "fr": "le 19 septembre", "ipa": "[lədiznœfsɛptɑ̃bʁ]", "de": "am 19. September"}, {"id": "l01_080", "section": "Atelier A", "fr": "mais", "ipa": "[mɛ]", "de": "aber"}, {"id": "l01_081", "section": "Atelier A", "fr": "bientôt", "ipa": "[bjɛ̃to]", "de": "bald", "ex": "C'est bientôt l'anniversaire de Maxime.", "ex_de": "Bald ist Maximes Geburtstag."}, {"id": "l01_082", "section": "Atelier A", "fr": "où", "ipa": "[u]", "de": "wo"}, {"id": "l01_083", "section": "Atelier A", "fr": "Tu habites où ?", "ipa": "[tyabitu]", "de": "Wo wohnst du?", "note": "(L) habitare"}, {"id": "l01_084", "section": "Atelier A", "fr": "J'habite …", "fr_tts": "J'habite", "ipa": "[ʒabit]", "de": "Ich wohne …"}, {"id": "l01_085", "section": "Atelier A", "fr": "une rue", "g": "f", "ipa": "[ynʁy]", "de": "eine Straße", "ex": "J'habite (dans la) rue Truffaut.", "ex_de": "Ich wohne in der Rue Truffaut.", "note": "Bei französischen Adressen kommt erst die Hausnummer und dann der Straßenname: 31 rue de Lévis, 75017 Paris."}, {"id": "l01_086", "section": "Atelier A", "fr": "une boulangerie", "g": "f", "ipa": "[ynbulɑ̃ʒʁi]", "de": "eine Bäckerei", "ex": "Dans la rue Truffaut, il y a une boulangerie.", "ex_de": "In der Rue Truffaut gibt es eine Bäckerei."}, {"id": "l01_087", "section": "Atelier A", "fr": "un portable", "g": "m", "ipa": "[ɛ̃pɔʁtabl]", "de": "ein Handy; ein Mobiltelefon"}, {"id": "l01_088", "section": "Atelier A", "fr": "un numéro de portable", "g": "m", "ipa": "[ɛ̃nymeʁodəpɔʁtabl]", "de": "eine Handynummer", "ex": "Tu as le numéro de portable de Maxime ?", "ex_de": "Hast du die Handynummer von Maxime?", "note": "In Frankreich beginnen Handynummern immer mit „06“ oder „07“, Festnetznummern je nach Region mit „01“, „02“ usw."}, {"id": "l01_089", "section": "Atelier A", "fr": "une idée", "g": "f", "ipa": "[ynide]", "de": "eine Idee", "note": "(E) idea"}, {"id": "l01_090", "section": "Atelier A", "fr": "madame …", "fr_tts": "madame", "ipa": "[madam]", "de": "Frau …", "note": "Schreibe madame und monsieur immer klein, außer in den Abkürzungen Mme und M. sowie in der schriftlichen Anrede (z. B. im Brief)."}, {"id": "l01_091", "section": "Atelier A", "fr": "mademoiselle …", "fr_tts": "mademoiselle", "ipa": "[madmwazɛl]", "de": "Anrede für eine junge Frau"}, {"id": "l01_092", "section": "Atelier A", "fr": "non", "ipa": "[nɔ̃]", "de": "nein"}, {"id": "l01_093", "section": "Atelier A", "fr": "une question", "g": "f", "ipa": "[ynkɛstjɔ̃]", "de": "eine Frage", "ex": "J'ai une question.", "ex_de": "Ich habe eine Frage.", "note": "(E) question"}, {"id": "l01_094", "section": "Atelier A", "fr": "de … à", "fr_tts": "de, à", "canon": "de_a_von_bis", "ipa": "[də … a]", "de": "von … bis"}, {"id": "l01_095", "section": "Atelier A", "fr": "à", "ipa": "[a]", "de": "in", "ex": "J'habite à Paris.", "ex_de": "Ich wohne in Paris."}, {"id": "l01_096", "section": "Atelier B", "fr": "une histoire", "g": "f", "ipa": "[ynistwaʁ]", "de": "eine Geschichte"}, {"id": "l01_097", "section": "Atelier B", "fr": "Quelle histoire !", "ipa": "[kɛlistwaʁ]", "de": "Was für eine Geschichte!"}, {"id": "l01_098", "section": "Atelier B", "fr": "mon/ma/mes", "fr_tts": "mon, ma, mes", "ipa": "[mɔ̃/ma/me]", "de": "mein/meine", "ex": "Où est ma guitare ?", "ex_de": "Wo ist meine Gitarre?"}, {"id": "l01_099", "section": "Atelier B", "fr": "Allô ?", "ipa": "[alo]", "de": "Hallo? (am Telefon)", "note": "In Frankreich meldet man sich am Telefon nicht mit seinem Namen, sondern mit „Allô ?“."}, {"id": "l01_100", "section": "Atelier B", "fr": "ton/ta/tes", "fr_tts": "ton, ta, tes", "ipa": "[tɔ̃/ta/te]", "de": "dein/deine"}, {"id": "l01_101", "section": "Atelier B", "fr": "les affaires (f., pl.)", "fr_tts": "les affaires", "g": "f", "ipa": "[lezafɛʁ]", "de": "die Sachen"}, {"id": "l01_102", "section": "Atelier B", "fr": "un rendez-vous", "g": "m", "ipa": "[ɛ̃ʁɑ̃devu]", "de": "eine Verabredung; ein Treffen", "ex": "Rendez-vous dans la boulangerie Mercier ?", "ex_de": "Treffen in der Bäckerei Mercier?"}, {"id": "l01_103", "section": "Atelier B", "fr": "un père", "g": "m", "ipa": "[ɛ̃pɛʁ]", "de": "ein Vater", "ex": "Mon père est d'accord.", "ex_de": "Mein Vater ist einverstanden."}, {"id": "l01_104", "section": "Atelier B", "fr": "Quoi ?", "ipa": "[kwa]", "de": "Was?"}, {"id": "l01_105", "section": "Atelier B", "fr": "qui", "ipa": "[ki]", "de": "wer"}, {"id": "l01_106", "section": "Atelier B", "fr": "C'est qui ?", "ipa": "[sɛki]", "de": "Wer ist das?", "ex": "– C'est qui ? – C'est mon père.", "ex_de": "– Wer ist das? – Das ist mein Vater."}, {"id": "l01_107", "section": "Atelier B", "fr": "être", "ipa": "[ɛtʁ]", "de": "sein"}, {"id": "l01_108", "section": "Atelier B", "fr": "être : je suis, tu es, il/elle/on est, nous sommes, vous êtes, ils/elles sont", "fr_tts": "être : je suis, tu es, il est, elle est, on est, nous sommes, vous êtes, ils sont, elles sont", "canon": "etre_all", "ipa": "", "de": "sein (alle Formen)"}, {"id": "l01_109", "section": "Atelier B", "fr": "avoir rendez-vous avec qn", "fr_tts": "avoir rendez-vous avec", "ipa": "[avwaʁʁɑ̃devu]", "de": "eine Verabredung mit jdm. haben; sich mit jdm. treffen", "ex": "Dimanche, j'ai rendez-vous avec ma copine Lucie.", "ex_de": "Am Sonntag bin ich mit meiner Freundin Lucie verabredet."}, {"id": "l01_110", "section": "Atelier B", "fr": "ce sont", "ipa": "[səsɔ̃]", "de": "das sind", "ex": "Ce sont les bonbons de Yassine.", "ex_de": "Das sind die Bonbons von Yassine."}, {"id": "l01_111", "section": "Atelier B", "fr": "son/sa/ses", "fr_tts": "son, sa, ses", "ipa": "[sɔ̃/sa/se]", "de": "sein/seine"}, {"id": "l01_112", "section": "Atelier B", "fr": "pourquoi", "ipa": "[puʁkwa]", "de": "warum"}, {"id": "l01_113", "section": "Atelier B", "fr": "parfois", "ipa": "[paʁfwa]", "de": "manchmal"}, {"id": "l01_114", "section": "Atelier B", "fr": "…, non ?", "fr_tts": "non ?", "canon": "non_nicht_wahr", "ipa": "[nɔ̃]", "de": "…, nicht wahr?; … oder?"}, {"id": "l01_115", "section": "Atelier B", "fr": "un fils", "g": "m", "ipa": "[ɛ̃fis]", "de": "ein Sohn", "note": "(L) filius"}, {"id": "l01_116", "section": "Atelier B", "fr": "toujours", "ipa": "[tuʒuʁ]", "de": "immer"}, {"id": "l01_117", "section": "Atelier B", "fr": "un copain / une copine (fam.)", "fr_tts": "un copain, une copine", "ipa": "[ɛ̃kɔpɛ̃ / ynkɔpin]", "de": "ein Freund / eine Freundin", "ex": "C'est Léa, ma copine.", "ex_de": "Das ist Léa, meine Freundin."}, {"id": "l01_118", "section": "Atelier B", "fr": "voilà", "ipa": "[vwala]", "de": "da ist; da sind", "ex": "Voilà tes affaires.", "ex_de": "Da sind deine Sachen."}, {"id": "l01_119", "section": "Atelier B", "fr": "attends …", "fr_tts": "attends", "ipa": "[atɑ̃]", "de": "warte …"}, {"id": "l01_120", "section": "Atelier B", "fr": "un chien", "g": "m", "ipa": "[ɛ̃ʃjɛ̃]", "de": "ein Hund", "ex": "Dans ma famille, nous avons un chien.", "ex_de": "In meiner Familie haben wir einen Hund."}, {"id": "l01_121", "section": "Atelier B", "fr": "il s'appelle", "ipa": "[ilsapɛl]", "de": "er heißt"}, {"id": "l01_122", "section": "Atelier B", "fr": "avoir", "ipa": "[avwaʁ]", "de": "haben", "note": "Achte auf die Aussprache: ils ont [ilzɔ̃], aber: ils sont [ilsɔ̃]"}, {"id": "l01_123", "section": "Atelier B", "fr": "avoir : j'ai, tu as, il a, elle a, on a, nous avons, vous avez, ils ont, elles ont", "fr_tts": "avoir : j'ai, tu as, il a, elle a, on a, nous avons, vous avez, ils ont, elles ont", "canon": "avoir_all", "ipa": "[ʒe], [tya], [ila], [ɛla], [ɔ̃na], [nuzavɔ̃], [vuzave], [ilzɔ̃], [ɛlzɔ̃]", "de": "haben (alle Formen)"}, {"id": "l01_124", "section": "Atelier B", "fr": "le hip-hop", "g": "m", "ipa": "[ləipɔp]", "de": "der Hip-Hop", "note": "Das h in hip-hop ist ein h aspiré (behauchtes h), darum wird bei bestimmtem Artikel »le hip-hop« [ləipɔp] geschrieben bzw. gesprochen."}, {"id": "l01_125", "section": "Atelier B", "fr": "une guitare électrique", "g": "f", "ipa": "[yngitaʁelɛktʁik]", "de": "eine E-Gitarre"}, {"id": "l01_126", "section": "Atelier B", "fr": "le rock", "g": "m", "ipa": "[ləʁɔk]", "de": "die Rockmusik", "ex": "Le rock est super !", "ex_de": "Die Rockmusik ist super!"}, {"id": "l01_127", "section": "Atelier B", "fr": "la musique", "g": "f", "ipa": "[lamyzik]", "de": "die Musik", "note": "(E) music"}, {"id": "l01_128", "section": "Atelier B", "fr": "ensemble", "ipa": "[ɑ̃sɑ̃bl]", "de": "gemeinsam; zusammen"}, {"id": "l01_129", "section": "Atelier B", "fr": "sympa (fam.)", "fr_tts": "sympa", "ipa": "[sɛ̃pa]", "de": "nett"}, {"id": "l01_130", "section": "Atelier B", "fr": "une surprise", "g": "f", "ipa": "[ynsyʁpʁiz]", "de": "eine Überraschung", "ex": "J'ai une surprise pour toi.", "ex_de": "Ich habe eine Überraschung für dich.", "note": "(E) surprise"}, {"id": "l01_131", "section": "Atelier B", "fr": "ça", "ipa": "[sa]", "de": "das", "ex": "Ça, c'est ma surprise !", "ex_de": "Das ist meine Überraschung!", "note": "Kurzform von »cela«"}, {"id": "l01_132", "section": "Atelier B", "fr": "une tarte", "g": "f", "ipa": "[yntaʁt]", "de": "ein Kuchen (nicht „Torte“)"}, {"id": "l01_133", "section": "Atelier B", "fr": "le chocolat", "g": "m", "ipa": "[ləʃɔkɔla]", "de": "die Schokolade"}, {"id": "l01_134", "section": "Atelier B", "fr": "une tarte au chocolat", "g": "f", "ipa": "[yntaʁtoʃɔkɔla]", "de": "ein Schokoladenkuchen", "ex": "La tarte au chocolat de mon père est super !", "ex_de": "Der Schokoladenkuchen meines Vaters ist super!"}, {"id": "l01_135", "section": "Atelier B", "fr": "une spécialité", "g": "f", "ipa": "[ynspesjalite]", "de": "eine Spezialität; eine Besonderheit"}, {"id": "l01_136", "section": "Atelier B", "fr": "un prof / une prof (fam.)", "fr_tts": "un prof, une prof", "ipa": "[ɛ̃pʁɔf / ynpʁɔf]", "de": "ein Lehrer / eine Lehrerin", "note": "Vollform: un professeur / une professeure"}, {"id": "l01_137", "section": "Atelier B", "fr": "une fille", "g": "f", "canon": "une_fille_maedchen", "ipa": "[ynfij]", "de": "ein Mädchen"}, {"id": "l01_138", "section": "Atelier B", "fr": "un téléphone", "g": "m", "ipa": "[ɛ̃telefɔn]", "de": "ein Telefon"}, {"id": "l01_139", "section": "Atelier B", "fr": "mars (m.)", "fr_tts": "mars", "g": "m", "ipa": "[maʁs]", "de": "März"}, {"id": "l01_140", "section": "Atelier B", "fr": "mai (m.)", "fr_tts": "mai", "g": "m", "ipa": "[mɛ]", "de": "Mai"}, {"id": "l01_141", "section": "Wochentage & Monate", "fr": "lundi", "g": "m", "ipa": "[lœ̃di]", "de": "Montag", "note": "Wochentage sind alle männlich: lundi = Montag / am Montag · le lundi = montags"}, {"id": "l01_142", "section": "Wochentage & Monate", "fr": "mardi", "g": "m", "ipa": "[maʁdi]", "de": "Dienstag", "note": "Wochentage sind alle männlich (le mardi = dienstags)"}, {"id": "l01_143", "section": "Wochentage & Monate", "fr": "mercredi", "g": "m", "ipa": "[mɛʁkʁədi]", "de": "Mittwoch", "ex": "Aujourd'hui, c'est mercredi. Demain, c'est jeudi.", "ex_de": "Heute ist Mittwoch. Morgen ist Donnerstag."}, {"id": "l01_144", "section": "Wochentage & Monate", "fr": "jeudi", "g": "m", "ipa": "[ʒødi]", "de": "Donnerstag", "ex": "Aujourd'hui, c'est mercredi. Demain, c'est jeudi.", "ex_de": "Heute ist Mittwoch. Morgen ist Donnerstag."}, {"id": "l01_145", "section": "Wochentage & Monate", "fr": "vendredi", "g": "m", "ipa": "[vɑ̃dʁədi]", "de": "Freitag"}, {"id": "l01_146", "section": "Wochentage & Monate", "fr": "samedi", "g": "m", "ipa": "[samdi]", "de": "Samstag"}, {"id": "l01_147", "section": "Wochentage & Monate", "fr": "dimanche", "g": "m", "ipa": "[dimɑ̃ʃ]", "de": "Sonntag"}, {"id": "l01_148", "section": "Wochentage & Monate", "fr": "janvier", "g": "m", "ipa": "[ʒɑ̃vje]", "de": "Januar"}, {"id": "l01_149", "section": "Wochentage & Monate", "fr": "février", "g": "m", "ipa": "[fevʁije]", "de": "Februar"}, {"id": "l01_150", "section": "Wochentage & Monate", "fr": "mars", "g": "m", "ipa": "[maʁs]", "de": "März"}, {"id": "l01_151", "section": "Wochentage & Monate", "fr": "avril", "g": "m", "ipa": "[avʁil]", "de": "April"}, {"id": "l01_152", "section": "Wochentage & Monate", "fr": "mai", "g": "m", "ipa": "[mɛ]", "de": "Mai"}, {"id": "l01_153", "section": "Wochentage & Monate", "fr": "juin", "g": "m", "ipa": "[ʒɥɛ̃]", "de": "Juni"}, {"id": "l01_154", "section": "Wochentage & Monate", "fr": "juillet", "g": "m", "ipa": "[ʒɥijɛ]", "de": "Juli"}, {"id": "l01_155", "section": "Wochentage & Monate", "fr": "août", "g": "m", "ipa": "[ut]", "de": "August"}, {"id": "l01_156", "section": "Wochentage & Monate", "fr": "septembre", "g": "m", "ipa": "[sɛptɑ̃bʁ]", "de": "September"}, {"id": "l01_157", "section": "Wochentage & Monate", "fr": "octobre", "g": "m", "ipa": "[ɔktɔbʁ]", "de": "Oktober"}, {"id": "l01_158", "section": "Wochentage & Monate", "fr": "novembre", "g": "m", "ipa": "[nɔvɑ̃bʁ]", "de": "November"}, {"id": "l01_159", "section": "Wochentage & Monate", "fr": "décembre", "g": "m", "ipa": "[desɑ̃bʁ]", "de": "Dezember"}, {"id": "l01_160", "section": "Zahlen 0–31", "fr": "zéro", "ipa": "[zeʁo]", "de": "0 (null)"}, {"id": "l01_161", "section": "Zahlen 0–31", "fr": "un", "canon": "zahl_1", "ipa": "[ɛ̃]", "de": "1 (eins)"}, {"id": "l01_162", "section": "Zahlen 0–31", "fr": "deux", "ipa": "[dø]", "de": "2 (zwei)"}, {"id": "l01_163", "section": "Zahlen 0–31", "fr": "trois", "ipa": "[tʁwa]", "de": "3 (drei)"}, {"id": "l01_164", "section": "Zahlen 0–31", "fr": "quatre", "ipa": "[katʁ]", "de": "4 (vier)"}, {"id": "l01_165", "section": "Zahlen 0–31", "fr": "cinq", "ipa": "[sɛ̃k]", "de": "5 (fünf)"}, {"id": "l01_166", "section": "Zahlen 0–31", "fr": "six", "ipa": "[sis]", "de": "6 (sechs)"}, {"id": "l01_167", "section": "Zahlen 0–31", "fr": "sept", "ipa": "[sɛt]", "de": "7 (sieben)"}, {"id": "l01_168", "section": "Zahlen 0–31", "fr": "huit", "ipa": "[ɥit]", "de": "8 (acht)"}, {"id": "l01_169", "section": "Zahlen 0–31", "fr": "neuf", "ipa": "[nœf]", "de": "9 (neun)"}, {"id": "l01_170", "section": "Zahlen 0–31", "fr": "dix", "ipa": "[dis]", "de": "10 (zehn)"}, {"id": "l01_171", "section": "Zahlen 0–31", "fr": "onze", "ipa": "[ɔ̃z]", "de": "11 (elf)"}, {"id": "l01_172", "section": "Zahlen 0–31", "fr": "douze", "ipa": "[duz]", "de": "12 (zwölf)"}, {"id": "l01_173", "section": "Zahlen 0–31", "fr": "treize", "ipa": "[tʁɛz]", "de": "13 (dreizehn)"}, {"id": "l01_174", "section": "Zahlen 0–31", "fr": "quatorze", "ipa": "[katɔʁz]", "de": "14 (vierzehn)"}, {"id": "l01_175", "section": "Zahlen 0–31", "fr": "quinze", "ipa": "[kɛ̃z]", "de": "15 (fünfzehn)"}, {"id": "l01_176", "section": "Zahlen 0–31", "fr": "seize", "ipa": "[sɛz]", "de": "16 (sechzehn)"}, {"id": "l01_177", "section": "Zahlen 0–31", "fr": "dix-sept", "ipa": "[disɛt]", "de": "17 (siebzehn)"}, {"id": "l01_178", "section": "Zahlen 0–31", "fr": "dix-huit", "ipa": "[dizɥit]", "de": "18 (achtzehn)"}, {"id": "l01_179", "section": "Zahlen 0–31", "fr": "dix-neuf", "ipa": "[diznœf]", "de": "19 (neunzehn)"}, {"id": "l01_180", "section": "Zahlen 0–31", "fr": "vingt", "ipa": "[vɛ̃]", "de": "20 (zwanzig)"}, {"id": "l01_181", "section": "Zahlen 0–31", "fr": "vingt-et-un", "ipa": "[vɛ̃teɛ̃]", "de": "21 (einundzwanzig)"}, {"id": "l01_182", "section": "Zahlen 0–31", "fr": "vingt-deux", "ipa": "[vɛ̃tdø]", "de": "22 (zweiundzwanzig)"}, {"id": "l01_183", "section": "Zahlen 0–31", "fr": "vingt-trois", "ipa": "[vɛ̃ttʁwa]", "de": "23 (dreiundzwanzig)"}, {"id": "l01_184", "section": "Zahlen 0–31", "fr": "vingt-quatre", "ipa": "[vɛ̃tkatʁ]", "de": "24 (vierundzwanzig)"}, {"id": "l01_185", "section": "Zahlen 0–31", "fr": "vingt-cinq", "ipa": "[vɛ̃tsɛ̃k]", "de": "25 (fünfundzwanzig)"}, {"id": "l01_186", "section": "Zahlen 0–31", "fr": "vingt-six", "ipa": "[vɛ̃tsis]", "de": "26 (sechsundzwanzig)"}, {"id": "l01_187", "section": "Zahlen 0–31", "fr": "vingt-sept", "ipa": "[vɛ̃tsɛt]", "de": "27 (siebenundzwanzig)"}, {"id": "l01_188", "section": "Zahlen 0–31", "fr": "vingt-huit", "ipa": "[vɛ̃tɥit]", "de": "28 (achtundzwanzig)"}, {"id": "l01_189", "section": "Zahlen 0–31", "fr": "vingt-neuf", "ipa": "[vɛ̃tnœf]", "de": "29 (neunundzwanzig)"}, {"id": "l01_190", "section": "Zahlen 0–31", "fr": "trente", "ipa": "[tʁɑ̃t]", "de": "30 (dreißig)"}, {"id": "l01_191", "section": "Zahlen 0–31", "fr": "trente-et-un", "ipa": "[tʁɑ̃teɛ̃]", "de": "31 (einunddreißig)"}, {"id": "l01_192", "section": "Dico: Schule", "fr": "un stylo", "g": "m", "ipa": "[ɛ̃stilo]", "de": "ein Kugelschreiber"}, {"id": "l01_193", "section": "Dico: Schule", "fr": "un cahier", "g": "m", "ipa": "[ɛ̃kaje]", "de": "ein Heft"}, {"id": "l01_194", "section": "Dico: Schule", "fr": "une règle", "g": "f", "ipa": "[ynʁɛgl]", "de": "ein Lineal"}, {"id": "l01_195", "section": "Dico: Schule", "fr": "un crayon", "g": "m", "ipa": "[ɛ̃kʁɛjɔ̃]", "de": "ein Bleistift"}, {"id": "l01_196", "section": "Dico: Schule", "fr": "une trousse", "g": "f", "ipa": "[yntʁus]", "de": "ein Mäppchen"}, {"id": "l01_197", "section": "Dico: Schule", "fr": "un livre", "g": "m", "ipa": "[ɛ̃livʁ]", "de": "ein Buch"}, {"id": "l01_198", "section": "Dico: Schule", "fr": "une calculatrice", "g": "f", "ipa": "[ynkalkylatʁis]", "de": "ein Taschenrechner"}, {"id": "l01_199", "section": "Dico: Schule", "fr": "une clé", "g": "f", "ipa": "[ynkle]", "de": "ein Schlüssel"}, {"id": "l01_200", "section": "Dico: Schule", "fr": "un lecteur MP3", "g": "m", "ipa": "[ɛ̃lɛktœʁɛmpetʁwa]", "de": "ein MP3-Player"}, {"id": "l01_201", "section": "Dico: Schule", "fr": "un effaceur", "g": "m", "ipa": "[ɛ̃nefasœʁ]", "de": "ein Tintenkiller"}, {"id": "l01_202", "section": "Dico: Schule", "fr": "une gomme", "g": "f", "ipa": "[yngɔm]", "de": "ein Radiergummi"}, {"id": "l01_203", "section": "Dico: Schule", "fr": "le cartable / le sac à dos", "fr_tts": "le cartable, le sac à dos", "g": "m", "ipa": "[ləkaʁtabl / ləsakado]", "de": "der Schulranzen / der Rucksack"}, {"id": "l01_204", "section": "Dico: Tiere", "fr": "un chien", "g": "m", "ipa": "[ɛ̃ʃjɛ̃]", "de": "ein Hund"}, {"id": "l01_205", "section": "Dico: Tiere", "fr": "un hamster", "g": "m", "ipa": "[ɛ̃amstɛʁ]", "de": "ein Hamster"}, {"id": "l01_206", "section": "Dico: Tiere", "fr": "une perruche", "g": "f", "ipa": "[ynpeʁyʃ]", "de": "ein Wellensittich"}, {"id": "l01_207", "section": "Dico: Tiere", "fr": "un serpent", "g": "m", "ipa": "[ɛ̃sɛʁpɑ̃]", "de": "eine Schlange"}, {"id": "l01_208", "section": "Dico: Tiere", "fr": "un chat", "g": "m", "ipa": "[ɛ̃ʃa]", "de": "eine Katze"}, {"id": "l01_209", "section": "Dico: Tiere", "fr": "un cochon d'Inde", "g": "m", "ipa": "[ɛ̃kɔʃɔ̃dɛ̃d]", "de": "ein Meerschweinchen"}, {"id": "l01_210", "section": "Dico: Tiere", "fr": "un lapin", "g": "m", "ipa": "[ɛ̃lapɛ̃]", "de": "ein Kaninchen; ein Hase"}, {"id": "l01_211", "section": "Dico: Tiere", "fr": "un poisson", "g": "m", "ipa": "[ɛ̃pwasɔ̃]", "de": "ein Fisch"}, {"id": "l01_212", "section": "Dico: Musik", "fr": "le hip-hop", "g": "m", "ipa": "[ləipɔp]", "de": "der Hip-Hop"}, {"id": "l01_213", "section": "Dico: Musik", "fr": "le R&B", "fr_tts": "le R and B", "g": "m", "ipa": "[ləaʁɛnbi]", "de": "der R&B"}, {"id": "l01_214", "section": "Dico: Musik", "fr": "le pop", "g": "m", "ipa": "[ləpɔp]", "de": "die Popmusik; der Pop", "note": "Im Buch steht „le pop“ (im heutigen Französisch meist „la pop“)."}, {"id": "l01_215", "section": "Dico: Musik", "fr": "le rock", "g": "m", "ipa": "[ləʁɔk]", "de": "die Rockmusik"}, {"id": "l01_216", "section": "Dico: Musik", "fr": "le punk", "g": "m", "ipa": "[ləpœnk]", "de": "der Punk"}, {"id": "l01_217", "section": "Dico: Musik", "fr": "le heavy metal", "g": "m", "ipa": "[ləevimetal]", "de": "der Heavy Metal"}, {"id": "l01_218", "section": "Dico: Musik", "fr": "le rap", "g": "m", "ipa": "[ləʁap]", "de": "der Rap"}, {"id": "l01_219", "section": "Dico: Musik", "fr": "la techno", "g": "f", "ipa": "[latɛkno]", "de": "der Techno"}, {"id": "l01_220", "section": "Dico: Musik", "fr": "le jazz", "g": "m", "ipa": "[lədʒaz]", "de": "der Jazz"}]}, {"id": "lecon_02", "title": "Leçon 2", "language": "fr-FR", "sections": ["Entrée", "Atelier A", "Atelier B", "Coin lecture", "Zahlen 32–69", "Dico: Familie", "Dico: Zimmer", "Dico: Viertel & Stadt"], "cards": [{"id": "l02_001", "section": "Entrée", "fr": "chez", "ipa": "[ʃe]", "de": "bei"}, {"id": "l02_002", "section": "Entrée", "fr": "un quartier", "g": "m", "ipa": "[ɛ̃kaʁtje]", "de": "ein (Stadt-)Viertel", "ex": "Les Batignolles, c'est mon quartier.", "ex_de": "Les Batignolles, das ist mein Viertel.", "note": "[kaʁtje] Achte auf die Aussprache!"}, {"id": "l02_003", "section": "Entrée", "fr": "un endroit préféré", "g": "m", "ipa": "[ɛ̃nɑ̃dʁwapʁefeʁe]", "de": "ein Lieblingsort", "ex": "La boulangerie Mercier, c'est mon endroit préféré.", "ex_de": "Die Bäckerei Mercier, das ist mein Lieblingsort."}, {"id": "l02_004", "section": "Entrée", "fr": "après", "ipa": "[apʁɛ]", "de": "nach; danach"}, {"id": "l02_005", "section": "Entrée", "fr": "le skate", "g": "m", "ipa": "[ləskɛt]", "de": "das Skateboardfahren; das Skateboard", "ex": "Le skate, c'est cool !", "ex_de": "Skateboardfahren ist cool!"}, {"id": "l02_006", "section": "Entrée", "fr": "ou", "ipa": "[u]", "de": "oder", "note": "Gleiche Aussprache: ou = »oder«, où = »wo«"}, {"id": "l02_007", "section": "Entrée", "fr": "ou bien", "ipa": "[ubjɛ̃]", "de": "oder auch"}, {"id": "l02_008", "section": "Entrée", "fr": "un centre commercial", "g": "m", "ipa": "[ɛ̃sɑ̃tʁ(ə)kɔmɛʁsjal]", "de": "ein Einkaufszentrum", "ex": "Dans notre quartier, il y a un centre commercial.", "ex_de": "In unserem Viertel gibt es ein Einkaufszentrum."}, {"id": "l02_009", "section": "Entrée", "fr": "un magasin", "g": "m", "ipa": "[ɛ̃magazɛ̃]", "de": "ein Geschäft", "ex": "Mon père a un magasin.", "ex_de": "Mein Vater hat ein Geschäft."}, {"id": "l02_010", "section": "Entrée", "fr": "un cinéma (fam.: un ciné)", "fr_tts": "un cinéma", "g": "m", "ipa": "[ɛ̃sinema]", "de": "ein Kino", "note": "(E) cinema"}, {"id": "l02_011", "section": "Entrée", "fr": "souvent", "ipa": "[suvɑ̃]", "de": "oft"}, {"id": "l02_012", "section": "Entrée", "fr": "un restaurant", "g": "m", "ipa": "[ɛ̃ʁɛstɔʁɑ̃]", "de": "ein Restaurant", "ex": "Dans la rue Truffaut, il y a un restaurant.", "ex_de": "In der Rue Truffaut gibt es ein Restaurant."}, {"id": "l02_013", "section": "Entrée", "fr": "C'est chez moi.", "ipa": "[sɛʃemwa]", "de": "Das ist mein Zuhause.; Da wohne ich."}, {"id": "l02_014", "section": "Entrée", "fr": "entrer", "ipa": "[ɑ̃tʁe]", "de": "eintreten; hereinkommen"}, {"id": "l02_015", "section": "Entrée", "fr": "un lit", "g": "m", "ipa": "[ɛ̃li]", "de": "ein Bett"}, {"id": "l02_016", "section": "Entrée", "fr": "une armoire", "g": "f", "ipa": "[ynaʁmwaʁ]", "de": "ein Schrank; ein Kasten"}, {"id": "l02_017", "section": "Entrée", "fr": "un bureau", "g": "m", "ipa": "[ɛ̃byʁo]", "de": "hier: ein Schreibtisch", "ex": "Dans la chambre de Maxime et Enzo, il y a deux lits, deux armoires et deux bureaux.", "ex_de": "Im Zimmer von Maxime und Enzo stehen zwei Betten, zwei Schränke und zwei Schreibtische.", "note": "Nomen auf »-eau« bilden den Plural mit »-x«: un bureau – des bureaux"}, {"id": "l02_018", "section": "Entrée", "fr": "habiter", "ipa": "[abite]", "de": "wohnen", "ex": "J'habite à Paris.", "ex_de": "Ich wohne in Paris.", "note": "(L) habitare"}, {"id": "l02_019", "section": "Entrée", "fr": "un appartement", "g": "m", "ipa": "[ɛ̃napaʁtəmɑ̃]", "de": "eine Wohnung", "ex": "Voilà mon appartement. On entre ?", "ex_de": "Hier ist meine Wohnung. Gehen wir rein?", "note": "(F) appartement; (E) apartment"}, {"id": "l02_020", "section": "Entrée", "fr": "une pièce", "g": "f", "ipa": "[ynpjɛs]", "de": "ein Zimmer", "ex": "La famille Mercier habite dans un appartement de quatre pièces.", "ex_de": "Familie Mercier wohnt in einer Vierzimmerwohnung.", "note": "Allgemeines Wort für „Zimmer“ ist une pièce. In einer „chambre“ steht immer ein Bett."}, {"id": "l02_021", "section": "Entrée", "fr": "une chambre", "g": "f", "ipa": "[ynʃɑ̃bʁ]", "de": "ein Schlafzimmer", "note": "Allgemeines Wort für „Zimmer“ ist une pièce. In einer „chambre“ steht immer ein Bett."}, {"id": "l02_022", "section": "Entrée", "fr": "un enfant", "g": "m", "ipa": "[ɛ̃nɑ̃fɑ̃]", "de": "ein Kind", "ex": "J'ai deux enfants.", "ex_de": "Ich habe zwei Kinder.", "note": "Achte auf die Bindung: deux‿enfants [døzɑ̃fɑ̃] · (L) infans"}, {"id": "l02_023", "section": "Entrée", "fr": "une salle de bains", "g": "f", "ipa": "[ynsaldəbɛ̃]", "de": "ein Badezimmer"}, {"id": "l02_024", "section": "Entrée", "fr": "les toilettes (f., pl.)", "fr_tts": "les toilettes", "g": "f", "ipa": "[letwalɛt]", "de": "die Toilette", "ex": "Où sont les toilettes, s'il vous plaît ?", "ex_de": "Wo sind die Toiletten, bitte?", "note": "Achtung: immer Plural"}, {"id": "l02_025", "section": "Entrée", "fr": "un salon", "g": "m", "ipa": "[ɛ̃salɔ̃]", "de": "ein Wohnzimmer", "ex": "Célia est dans le salon.", "ex_de": "Célia ist im Wohnzimmer."}, {"id": "l02_026", "section": "Entrée", "fr": "les parents (m., pl.)", "fr_tts": "les parents", "g": "m", "ipa": "[lepaʁɑ̃]", "de": "die Eltern", "ex": "C'est la chambre de mes parents.", "ex_de": "Das ist das Schlafzimmer meiner Eltern.", "note": "(E) parents; (L) parentes"}, {"id": "l02_027", "section": "Entrée", "fr": "une cuisine", "g": "f", "ipa": "[ynkɥizin]", "de": "eine Küche"}, {"id": "l02_028", "section": "Atelier A", "fr": "un matin", "g": "m", "ipa": "[ɛ̃matɛ̃]", "de": "ein Morgen"}, {"id": "l02_029", "section": "Atelier A", "fr": "chercher qn/qc", "fr_tts": "chercher", "ipa": "[ʃɛʁʃe]", "de": "jdn./etw. suchen", "ex": "Je cherche mon portable.", "ex_de": "Ich suche mein Handy."}, {"id": "l02_030", "section": "Atelier A", "fr": "quelque chose", "ipa": "[kɛlkəʃoz]", "de": "etwas", "note": "Abkürzung: qc"}, {"id": "l02_031", "section": "Atelier A", "fr": "travailler", "ipa": "[tʁavaje]", "de": "arbeiten", "ex": "Maxime et moi, on travaille pour l'école.", "ex_de": "Maxime und ich arbeiten für die Schule.", "note": "On bedeutet »man«, in der Umgangssprache auch »wir«."}, {"id": "l02_032", "section": "Atelier A", "fr": "aujourd'hui", "ipa": "[oʒuʁdɥi]", "de": "heute", "ex": "Aujourd'hui, j'ai rendez-vous avec Alice.", "ex_de": "Heute bin ich mit Alice verabredet."}, {"id": "l02_033", "section": "Atelier A", "fr": "une commande", "g": "f", "ipa": "[ynkɔmɑ̃d]", "de": "eine Bestellung", "ex": "J'ai une commande pour monsieur Mercier.", "ex_de": "Ich habe eine Bestellung für Herrn Mercier."}, {"id": "l02_034", "section": "Atelier A", "fr": "une sœur", "g": "f", "ipa": "[ynsœʁ]", "de": "eine Schwester", "ex": "Lucie est la sœur de Maxime.", "ex_de": "Lucie ist die Schwester von Maxime."}, {"id": "l02_035", "section": "Atelier A", "fr": "saouler (fam.)", "fr_tts": "saouler", "ipa": "[sule]", "de": "nerven (ugs.)", "ex": "Tu saoules !", "ex_de": "Du nervst!"}, {"id": "l02_036", "section": "Atelier A", "fr": "des lunettes (f., pl.)", "fr_tts": "des lunettes", "g": "f", "ipa": "[delynɛt]", "de": "eine Brille", "ex": "Mon père cherche toujours ses lunettes.", "ex_de": "Mein Vater sucht immer seine Brille.", "note": "(F) des lunettes (D) eine Brille"}, {"id": "l02_037", "section": "Atelier A", "fr": "arrêter", "ipa": "[aʁɛte]", "de": "aufhören"}, {"id": "l02_038", "section": "Atelier A", "fr": "une mère", "g": "f", "ipa": "[ynmɛʁ]", "de": "eine Mutter"}, {"id": "l02_039", "section": "Atelier A", "fr": "arriver", "ipa": "[aʁive]", "de": "kommen; ankommen", "ex": "Lucie arrive.", "ex_de": "Lucie kommt (an).", "note": "(E) to arrive"}, {"id": "l02_040", "section": "Atelier A", "fr": "Est-ce que… ?", "fr_tts": "Est-ce que", "ipa": "[ɛskə]", "de": "Frageformel", "ex": "Est-ce que vous avez des enfants ?", "ex_de": "Haben Sie Kinder?"}, {"id": "l02_041", "section": "Atelier A", "fr": "On y va !", "ipa": "[ɔ̃niva]", "de": "Gehen wir!; Auf geht's!"}, {"id": "l02_042", "section": "Atelier A", "fr": "tout", "ipa": "[tu]", "de": "alles", "ex": "Vous avez tout ?", "ex_de": "Haben Sie alles? / Habt ihr alles?"}, {"id": "l02_043", "section": "Atelier A", "fr": "un frère", "g": "m", "ipa": "[ɛ̃fʁɛʁ]", "de": "ein Bruder", "note": "Wortfeld: une famille, les parents, une mère, un père, un enfant, une sœur"}, {"id": "l02_044", "section": "Atelier A", "fr": "Je ne sais pas.", "ipa": "[ʒən(ə)sɛpa]", "de": "Keine Ahnung.; Ich weiß (es) nicht."}, {"id": "l02_045", "section": "Atelier A", "fr": "Zut ! (fam.)", "fr_tts": "Zut !", "ipa": "[zyt]", "de": "Mist! (ugs.)"}, {"id": "l02_046", "section": "Atelier A", "fr": "sur", "ipa": "[syʁ]", "de": "auf; über", "ex": "– Où est mon portable ? – Sur la table.", "ex_de": "– Wo ist mein Handy? – Auf dem Tisch."}, {"id": "l02_047", "section": "Atelier A", "fr": "un garçon", "g": "m", "ipa": "[ɛ̃gaʁsɔ̃]", "de": "ein Junge; ein Bub", "ex": "Maxime est un garçon sympa.", "ex_de": "Maxime ist ein netter Junge."}, {"id": "l02_048", "section": "Atelier A", "fr": "être en retard", "ipa": "[ɛtʁɑ̃ʁətaʁ]", "de": "zu spät kommen; spät dran sein", "ex": "Je suis en retard. Pardon.", "ex_de": "Ich bin zu spät. Entschuldigung."}, {"id": "l02_049", "section": "Atelier A", "fr": "Qu'est-ce que… ?", "fr_tts": "Qu'est-ce que", "ipa": "[kɛskə]", "de": "Was …?", "ex": "Qu'est-ce que vous cherchez ?", "ex_de": "Was suchen Sie? / Was sucht ihr?"}, {"id": "l02_050", "section": "Atelier A", "fr": "maman (f.)", "fr_tts": "maman", "g": "f", "ipa": "[mamɑ̃]", "de": "Mama; Mutti"}, {"id": "l02_051", "section": "Atelier A", "fr": "regarder qc", "fr_tts": "regarder", "ipa": "[ʁəgaʁde]", "de": "etw. betrachten; etw. ansehen; etw. anschauen", "ex": "Yassine regarde un film avec Célia.", "ex_de": "Yassine schaut mit Célia einen Film."}, {"id": "l02_052", "section": "Atelier A", "fr": "sous", "ipa": "[su]", "de": "unter"}, {"id": "l02_053", "section": "Atelier A", "fr": "trouver qc", "fr_tts": "trouver", "ipa": "[tʁuve]", "de": "etw. finden", "ex": "Dans un centre commercial, on trouve tout.", "ex_de": "In einem Einkaufszentrum findet man alles."}, {"id": "l02_054", "section": "Atelier A", "fr": "une clé", "g": "f", "ipa": "[ynkle]", "de": "ein Schlüssel", "ex": "Où sont mes clés ?", "ex_de": "Wo sind meine Schlüssel?"}, {"id": "l02_055", "section": "Atelier A", "fr": "rigoler (fam.)", "fr_tts": "rigoler", "ipa": "[ʁigɔle]", "de": "lachen", "ex": "Les enfants rigolent.", "ex_de": "Die Kinder lachen."}, {"id": "l02_056", "section": "Atelier A", "fr": "une photo", "g": "f", "ipa": "[ynfɔto]", "de": "ein Foto", "ex": "Sur la photo, il y a Maxime et son chien.", "ex_de": "Auf dem Foto sind Maxime und sein Hund.", "note": "(F) une photo (D) ein Foto"}, {"id": "l02_057", "section": "Atelier A", "fr": "un mouton", "g": "m", "ipa": "[ɛ̃mutɔ̃]", "de": "ein Schaf"}, {"id": "l02_058", "section": "Atelier A", "fr": "compter qc", "fr_tts": "compter", "ipa": "[kɔ̃te]", "de": "etw. zählen", "note": "Das »p« in compter spricht man nicht."}, {"id": "l02_059", "section": "Atelier A", "fr": "compter les moutons", "ipa": "[kɔ̃telemutɔ̃]", "de": "Schäfchen zählen"}, {"id": "l02_060", "section": "Atelier A", "fr": "plus", "canon": "plus_mathe", "ipa": "[plys]", "de": "plus"}, {"id": "l02_061", "section": "Atelier A", "fr": "Ça fait …", "fr_tts": "Ça fait", "ipa": "[safɛ]", "de": "Das macht …", "ex": "21 plus 32, ça fait 53.", "ex_de": "21 plus 32 macht 53."}, {"id": "l02_062", "section": "Atelier A", "fr": "ils s'appellent", "ipa": "[ilsapɛl]", "de": "sie heißen"}, {"id": "l02_063", "section": "Atelier B", "fr": "une partie", "g": "f", "ipa": "[ynpaʁti]", "de": "eine Partie; ein Spiel"}, {"id": "l02_064", "section": "Atelier B", "fr": "le ping-pong", "g": "m", "ipa": "[ləpiŋpɔŋ]", "de": "(das) Tischtennis"}, {"id": "l02_065", "section": "Atelier B", "fr": "présenter qn/qc à qn", "fr_tts": "présenter à", "ipa": "[pʁezɑ̃te]", "de": "jdm. etw./jdn. vorstellen", "ex": "Célia présente Alice à ses copains.", "ex_de": "Célia stellt Alice ihren Freunden vor."}, {"id": "l02_066", "section": "Atelier B", "fr": "une classe", "g": "f", "ipa": "[ynklas]", "de": "eine Klasse; ein Klassenzimmer", "ex": "Tu es dans la classe de Maxime ?", "ex_de": "Bist du in Maximes Klasse?"}, {"id": "l02_067", "section": "Atelier B", "fr": "de/d'", "fr_tts": "de", "canon": "de_aus", "ipa": "[də]", "de": "aus", "ex": "Alice est de Marseille.", "ex_de": "Alice kommt aus Marseille."}, {"id": "l02_068", "section": "Atelier B", "fr": "faire qc", "fr_tts": "faire", "ipa": "[fɛʁ]", "de": "etw. machen", "ex": "Tu fais une partie de ping-pong avec nous ?", "ex_de": "Machst du eine Partie Tischtennis mit uns?"}, {"id": "l02_069", "section": "Atelier B", "fr": "faire : je fais, tu fais, il/elle/on fait, nous faisons, vous faites, ils/elles font", "fr_tts": "faire : je fais, tu fais, il fait, elle fait, on fait, nous faisons, vous faites, ils font, elles font", "canon": "faire_all", "ipa": "", "de": "machen (alle Formen)"}, {"id": "l02_070", "section": "Atelier B", "fr": "votre/vos", "fr_tts": "votre, vos", "ipa": "[vɔtʁ/vo]", "de": "euer/eure; Ihr/Ihre", "ex": "Il est comment, votre prof d'anglais ?", "ex_de": "Wie ist euer Englischlehrer?"}, {"id": "l02_071", "section": "Atelier B", "fr": "avoir de la chance", "ipa": "[avwaʁdəlaʃɑ̃s]", "de": "Glück haben", "ex": "Tu as de la chance : ton prof est super !", "ex_de": "Du hast Glück: Dein Lehrer ist super!"}, {"id": "l02_072", "section": "Atelier B", "fr": "notre/nos", "fr_tts": "notre, nos", "ipa": "[nɔtʁ/no]", "de": "unser/unsere", "ex": "Nos parents travaillent.", "ex_de": "Unsere Eltern arbeiten.", "note": "(L) noster"}, {"id": "l02_073", "section": "Atelier B", "fr": "sauf", "ipa": "[sof]", "de": "außer", "ex": "Les copains sont là, sauf Maxime.", "ex_de": "Die Freunde sind da, außer Maxime."}, {"id": "l02_074", "section": "Atelier B", "fr": "un/une prof d'anglais", "fr_tts": "un prof d'anglais, une prof d'anglais", "ipa": "[ɛ̃/ynpʁɔfdɑ̃glɛ]", "de": "ein Englischlehrer / eine Englischlehrerin"}, {"id": "l02_075", "section": "Atelier B", "fr": "grave", "ipa": "[gʁav]", "de": "schlimm; daneben (ugs.)", "ex": "C'est grave.", "ex_de": "Das ist schlimm / krass."}, {"id": "l02_076", "section": "Atelier B", "fr": "avec nous", "ipa": "[avɛknu]", "de": "mit uns"}, {"id": "l02_077", "section": "Atelier B", "fr": "donner qc à qn", "fr_tts": "donner à", "ipa": "[dɔne]", "de": "jdm. etw. geben", "ex": "Maxime donne une banane à son frère.", "ex_de": "Maxime gibt seinem Bruder eine Banane."}, {"id": "l02_078", "section": "Atelier B", "fr": "une balle", "g": "f", "ipa": "[ynbal]", "de": "ein (kleiner) Ball", "note": "balle: Tischtennis, Golf, Tennis · ballon: Fußball, Volleyball, Handball"}, {"id": "l02_079", "section": "Atelier B", "fr": "terminer qc", "fr_tts": "terminer", "ipa": "[tɛʁmine]", "de": "etw. beenden; etw. fertigstellen", "ex": "On termine notre partie ?", "ex_de": "Beenden wir unsere Partie?", "note": "(E) to terminate"}, {"id": "l02_080", "section": "Atelier B", "fr": "leur/leurs", "fr_tts": "leur, leurs", "ipa": "[lœʁ/lœʁ]", "de": "ihr/ihre", "ex": "Voilà monsieur et madame Mercier avec leurs enfants et leur chien.", "ex_de": "Da sind Herr und Frau Mercier mit ihren Kindern und ihrem Hund."}, {"id": "l02_081", "section": "Atelier B", "fr": "une fille", "g": "f", "canon": "une_fille_tochter", "ipa": "[ynfij]", "de": "eine Tochter", "note": "(L) filia"}, {"id": "l02_082", "section": "Atelier B", "fr": "maintenant", "ipa": "[mɛ̃tnɑ̃]", "de": "jetzt", "ex": "On y va maintenant ?", "ex_de": "Gehen wir jetzt?"}, {"id": "l02_083", "section": "Atelier B", "fr": "aimer qn/qc", "fr_tts": "aimer", "ipa": "[eme]", "de": "jdn./etw. lieben; jdn./etw. mögen", "ex": "J'aime mon quartier.", "ex_de": "Ich mag mein Viertel."}, {"id": "l02_084", "section": "Atelier B", "fr": "adorer qn/qc", "fr_tts": "adorer", "ipa": "[adɔʁe]", "de": "jdn./etw. sehr gerne mögen; jdn./etw. lieben", "ex": "Célia adore le hip-hop.", "ex_de": "Célia liebt Hip-Hop.", "note": "(E) to adore"}, {"id": "l02_085", "section": "Atelier B", "fr": "trop (fam.)", "fr_tts": "trop", "ipa": "[tʁo]", "de": "voll (ugs.)", "ex": "C'est trop cool.", "ex_de": "Das ist voll cool.", "note": "Mit trop kann man in der Umgangssprache die Bedeutung eines Adjektivs verstärken: Elle est trop cool."}, {"id": "l02_086", "section": "Atelier B", "fr": "quitter qn/qc", "fr_tts": "quitter", "ipa": "[kite]", "de": "jdn./etw. verlassen", "note": "↔ arriver"}, {"id": "l02_087", "section": "Atelier B", "fr": "raconter qc à qn", "fr_tts": "raconter à", "ipa": "[ʁakɔ̃te]", "de": "jdm. etw. erzählen"}, {"id": "l02_088", "section": "Atelier B", "fr": "une blague", "g": "f", "ipa": "[ynblag]", "de": "ein Scherz; ein Witz", "ex": "Je raconte une blague à mon frère.", "ex_de": "Ich erzähle meinem Bruder einen Witz."}, {"id": "l02_089", "section": "Atelier B", "fr": "faire la tête (fam.)", "fr_tts": "faire la tête", "ipa": "[fɛʁlatɛt]", "de": "schmollen; sauer sein (ugs.)", "ex": "Tu fais la tête ? Pourquoi ?", "ex_de": "Schmollst du? Warum?"}, {"id": "l02_090", "section": "Atelier B", "fr": "triste", "ipa": "[tʁist]", "de": "traurig", "ex": "Tu es triste ?", "ex_de": "Bist du traurig?"}, {"id": "l02_091", "section": "Atelier B", "fr": "penser à qn/qc", "fr_tts": "penser à", "ipa": "[pɑ̃se]", "de": "an jdn./etw. denken", "ex": "Tu penses à tes copains ?", "ex_de": "Denkst du an deine Freunde?"}, {"id": "l02_092", "section": "Atelier B", "fr": "rentrer", "ipa": "[ʁɑ̃tʁe]", "de": "zurückkommen; nach Hause gehen", "ex": "On rentre à la maison ?", "ex_de": "Gehen wir nach Hause?"}, {"id": "l02_093", "section": "Atelier B", "fr": "discuter", "ipa": "[diskyte]", "de": "diskutieren; sich unterhalten", "note": "(E) to discuss"}, {"id": "l02_094", "section": "Atelier B", "fr": "montrer qc à qn", "fr_tts": "montrer à", "ipa": "[mɔ̃tʁe]", "de": "jdm. etw. zeigen", "ex": "On montre notre collège à Alice.", "ex_de": "Wir zeigen Alice unsere Schule.", "note": "(L) monstrare"}, {"id": "l02_095", "section": "Atelier B", "fr": "une chasse au trésor", "g": "f", "ipa": "[ynʃasotʁezɔʁ]", "de": "eine Schnitzeljagd", "note": "Aussprache: chasse [s], trésor [z]"}, {"id": "l02_096", "section": "Atelier B", "fr": "détester qc", "fr_tts": "détester", "ipa": "[detɛste]", "de": "etw. (überhaupt) nicht mögen; etw. hassen", "note": "↔ adorer · (E) to detest"}, {"id": "l02_097", "section": "Atelier B", "fr": "en français", "ipa": "[ɑ̃fʁɑ̃sɛ]", "de": "auf Französisch"}, {"id": "l02_098", "section": "Coin lecture", "fr": "une table", "g": "f", "ipa": "[yntabl]", "de": "ein Tisch", "note": "(E) table"}, {"id": "l02_099", "section": "Coin lecture", "fr": "une enveloppe", "g": "f", "ipa": "[ynɑ̃vlɔp]", "de": "ein Umschlag; ein Briefumschlag", "ex": "Sur la table, il y a une enveloppe.", "ex_de": "Auf dem Tisch liegt ein Briefumschlag.", "note": "(F) enveloppe (E) envelope"}, {"id": "l02_100", "section": "Coin lecture", "fr": "une dame", "g": "f", "ipa": "[yndam]", "de": "eine Dame; eine Frau"}, {"id": "l02_101", "section": "Coin lecture", "fr": "une bibliothèque", "g": "f", "ipa": "[ynbiblijɔtɛk]", "de": "eine Bibliothek; eine Bücherei", "note": "(F) bibliothèque (D) Bibliothek"}, {"id": "l02_102", "section": "Coin lecture", "fr": "un kiosque", "g": "m", "ipa": "[ɛ̃kjɔsk]", "de": "ein Kiosk", "note": "(F) kiosque (D) Kiosk"}, {"id": "l02_103", "section": "Coin lecture", "fr": "un message", "g": "m", "ipa": "[ɛ̃mesaʒ]", "de": "eine Nachricht", "ex": "J'ai un message pour Alice.", "ex_de": "Ich habe eine Nachricht für Alice.", "note": "(E) message"}, {"id": "l02_104", "section": "Coin lecture", "fr": "une solution", "g": "f", "ipa": "[ynsɔlysjɔ̃]", "de": "eine Lösung", "note": "(E) solution"}, {"id": "l02_105", "section": "Coin lecture", "fr": "un papier", "g": "m", "ipa": "[ɛ̃papje]", "de": "Papier"}, {"id": "l02_106", "section": "Coin lecture", "fr": "à mon avis", "ipa": "[amɔ̃navi]", "de": "meiner Meinung nach", "ex": "À mon avis, c'est une idée super.", "ex_de": "Meiner Meinung nach ist das eine super Idee."}, {"id": "l02_107", "section": "Coin lecture", "fr": "une gare", "g": "f", "ipa": "[yngaʁ]", "de": "ein Bahnhof"}, {"id": "l02_108", "section": "Coin lecture", "fr": "Bravo !", "ipa": "[bʁavo]", "de": "Bravo!", "ex": "– J'ai la solution. – Bravo !", "ex_de": "– Ich habe die Lösung. – Bravo!"}, {"id": "l02_109", "section": "Coin lecture", "fr": "un livre", "g": "m", "ipa": "[ɛ̃livʁ]", "de": "ein Buch", "ex": "Je cherche un livre à la bibliothèque.", "ex_de": "Ich suche ein Buch in der Bibliothek.", "note": "(L) liber"}, {"id": "l02_110", "section": "Coin lecture", "fr": "une/des BD (= une bande dessinée)", "fr_tts": "une BD, une bande dessinée", "canon": "une_des_bd", "g": "f", "ipa": "[yn/debede (ynbɑ̃ddesine)]", "de": "ein Comic / Comics", "ex": "J'adore les BD.", "ex_de": "Ich liebe Comics."}, {"id": "l02_111", "section": "Coin lecture", "fr": "devant", "ipa": "[dəvɑ̃]", "de": "vor (örtlich)", "ex": "Yassine et Célia sont devant le magasin.", "ex_de": "Yassine und Célia sind vor dem Geschäft."}, {"id": "l02_112", "section": "Coin lecture", "fr": "un village", "g": "m", "ipa": "[ɛ̃vilaʒ]", "de": "ein Dorf"}, {"id": "l02_113", "section": "Zahlen 32–69", "fr": "trente-deux", "ipa": "[tʁɑ̃tdø]", "de": "32 (zweiunddreißig)"}, {"id": "l02_114", "section": "Zahlen 32–69", "fr": "trente-trois", "ipa": "[tʁɑ̃ttʁwa]", "de": "33 (dreiunddreißig)"}, {"id": "l02_115", "section": "Zahlen 32–69", "fr": "trente-quatre", "ipa": "[tʁɑ̃tkatʁ]", "de": "34 (vierunddreißig)"}, {"id": "l02_116", "section": "Zahlen 32–69", "fr": "trente-cinq", "ipa": "[tʁɑ̃tsɛ̃k]", "de": "35 (fünfunddreißig)"}, {"id": "l02_117", "section": "Zahlen 32–69", "fr": "trente-six", "ipa": "[tʁɑ̃tsis]", "de": "36 (sechsunddreißig)"}, {"id": "l02_118", "section": "Zahlen 32–69", "fr": "trente-sept", "ipa": "[tʁɑ̃tsɛt]", "de": "37 (siebenunddreißig)"}, {"id": "l02_119", "section": "Zahlen 32–69", "fr": "trente-huit", "ipa": "[tʁɑ̃tɥit]", "de": "38 (achtunddreißig)"}, {"id": "l02_120", "section": "Zahlen 32–69", "fr": "trente-neuf", "ipa": "[tʁɑ̃tnœf]", "de": "39 (neununddreißig)"}, {"id": "l02_121", "section": "Zahlen 32–69", "fr": "quarante", "ipa": "[kaʁɑ̃t]", "de": "40 (vierzig)"}, {"id": "l02_122", "section": "Zahlen 32–69", "fr": "quarante-et-un", "ipa": "[kaʁɑ̃teɛ̃]", "de": "41 (einundvierzig)"}, {"id": "l02_123", "section": "Zahlen 32–69", "fr": "quarante-deux", "ipa": "[kaʁɑ̃tdø]", "de": "42 (zweiundvierzig)"}, {"id": "l02_124", "section": "Zahlen 32–69", "fr": "quarante-trois", "ipa": "[kaʁɑ̃ttʁwa]", "de": "43 (dreiundvierzig)"}, {"id": "l02_125", "section": "Zahlen 32–69", "fr": "quarante-quatre", "ipa": "[kaʁɑ̃tkatʁ]", "de": "44 (vierundvierzig)"}, {"id": "l02_126", "section": "Zahlen 32–69", "fr": "quarante-cinq", "ipa": "[kaʁɑ̃tsɛ̃k]", "de": "45 (fünfundvierzig)"}, {"id": "l02_127", "section": "Zahlen 32–69", "fr": "quarante-six", "ipa": "[kaʁɑ̃tsis]", "de": "46 (sechsundvierzig)"}, {"id": "l02_128", "section": "Zahlen 32–69", "fr": "quarante-sept", "ipa": "[kaʁɑ̃tsɛt]", "de": "47 (siebenundvierzig)"}, {"id": "l02_129", "section": "Zahlen 32–69", "fr": "quarante-huit", "ipa": "[kaʁɑ̃tɥit]", "de": "48 (achtundvierzig)"}, {"id": "l02_130", "section": "Zahlen 32–69", "fr": "quarante-neuf", "ipa": "[kaʁɑ̃tnœf]", "de": "49 (neunundvierzig)"}, {"id": "l02_131", "section": "Zahlen 32–69", "fr": "cinquante", "ipa": "[sɛ̃kɑ̃t]", "de": "50 (fünfzig)"}, {"id": "l02_132", "section": "Zahlen 32–69", "fr": "cinquante-et-un", "ipa": "[sɛ̃kɑ̃teɛ̃]", "de": "51 (einundfünfzig)"}, {"id": "l02_133", "section": "Zahlen 32–69", "fr": "cinquante-deux", "ipa": "[sɛ̃kɑ̃tdø]", "de": "52 (zweiundfünfzig)"}, {"id": "l02_134", "section": "Zahlen 32–69", "fr": "cinquante-trois", "ipa": "[sɛ̃kɑ̃ttʁwa]", "de": "53 (dreiundfünfzig)"}, {"id": "l02_135", "section": "Zahlen 32–69", "fr": "cinquante-quatre", "ipa": "[sɛ̃kɑ̃tkatʁ]", "de": "54 (vierundfünfzig)"}, {"id": "l02_136", "section": "Zahlen 32–69", "fr": "cinquante-cinq", "ipa": "[sɛ̃kɑ̃tsɛ̃k]", "de": "55 (fünfundfünfzig)"}, {"id": "l02_137", "section": "Zahlen 32–69", "fr": "cinquante-six", "ipa": "[sɛ̃kɑ̃tsis]", "de": "56 (sechsundfünfzig)"}, {"id": "l02_138", "section": "Zahlen 32–69", "fr": "cinquante-sept", "ipa": "[sɛ̃kɑ̃tsɛt]", "de": "57 (siebenundfünfzig)"}, {"id": "l02_139", "section": "Zahlen 32–69", "fr": "cinquante-huit", "ipa": "[sɛ̃kɑ̃tɥit]", "de": "58 (achtundfünfzig)"}, {"id": "l02_140", "section": "Zahlen 32–69", "fr": "cinquante-neuf", "ipa": "[sɛ̃kɑ̃tnœf]", "de": "59 (neunundfünfzig)"}, {"id": "l02_141", "section": "Zahlen 32–69", "fr": "soixante", "ipa": "[swasɑ̃t]", "de": "60 (sechzig)"}, {"id": "l02_142", "section": "Zahlen 32–69", "fr": "soixante-et-un", "ipa": "[swasɑ̃teɛ̃]", "de": "61 (einundsechzig)"}, {"id": "l02_143", "section": "Zahlen 32–69", "fr": "soixante-deux", "ipa": "[swasɑ̃tdø]", "de": "62 (zweiundsechzig)"}, {"id": "l02_144", "section": "Zahlen 32–69", "fr": "soixante-trois", "ipa": "[swasɑ̃ttʁwa]", "de": "63 (dreiundsechzig)"}, {"id": "l02_145", "section": "Zahlen 32–69", "fr": "soixante-quatre", "ipa": "[swasɑ̃tkatʁ]", "de": "64 (vierundsechzig)"}, {"id": "l02_146", "section": "Zahlen 32–69", "fr": "soixante-cinq", "ipa": "[swasɑ̃tsɛ̃k]", "de": "65 (fünfundsechzig)"}, {"id": "l02_147", "section": "Zahlen 32–69", "fr": "soixante-six", "ipa": "[swasɑ̃tsis]", "de": "66 (sechsundsechzig)"}, {"id": "l02_148", "section": "Zahlen 32–69", "fr": "soixante-sept", "ipa": "[swasɑ̃tsɛt]", "de": "67 (siebenundsechzig)"}, {"id": "l02_149", "section": "Zahlen 32–69", "fr": "soixante-huit", "ipa": "[swasɑ̃tɥit]", "de": "68 (achtundsechzig)"}, {"id": "l02_150", "section": "Zahlen 32–69", "fr": "soixante-neuf", "ipa": "[swasɑ̃tnœf]", "de": "69 (neunundsechzig)"}, {"id": "l02_151", "section": "Dico: Familie", "fr": "mes parents", "g": "m", "ipa": "[mepaʁɑ̃]", "de": "meine Eltern"}, {"id": "l02_152", "section": "Dico: Familie", "fr": "mon père", "g": "m", "ipa": "[mɔ̃pɛʁ]", "de": "mein Vater"}, {"id": "l02_153", "section": "Dico: Familie", "fr": "ma mère", "g": "f", "ipa": "[mamɛʁ]", "de": "meine Mutter"}, {"id": "l02_154", "section": "Dico: Familie", "fr": "mon frère", "g": "m", "ipa": "[mɔ̃fʁɛʁ]", "de": "mein Bruder"}, {"id": "l02_155", "section": "Dico: Familie", "fr": "ma sœur", "g": "f", "ipa": "[masœʁ]", "de": "meine Schwester"}, {"id": "l02_156", "section": "Dico: Familie", "fr": "mes grands-parents", "g": "m", "ipa": "[megʁɑ̃paʁɑ̃]", "de": "meine Großeltern"}, {"id": "l02_157", "section": "Dico: Familie", "fr": "mon grand-père", "g": "m", "ipa": "[mɔ̃gʁɑ̃pɛʁ]", "de": "mein Großvater"}, {"id": "l02_158", "section": "Dico: Familie", "fr": "ma grand-mère", "g": "f", "ipa": "[magʁɑ̃mɛʁ]", "de": "meine Großmutter"}, {"id": "l02_159", "section": "Dico: Familie", "fr": "mon demi-frère", "g": "m", "ipa": "[mɔ̃dəmifʁɛʁ]", "de": "mein Halbbruder"}, {"id": "l02_160", "section": "Dico: Familie", "fr": "ma demi-sœur", "g": "f", "ipa": "[madəmisœʁ]", "de": "meine Halbschwester"}, {"id": "l02_161", "section": "Dico: Familie", "fr": "Je suis fille/fils unique.", "fr_tts": "Je suis fille unique. Je suis fils unique.", "ipa": "[ʒəsɥifij/fisynik]", "de": "Ich bin Einzelkind."}, {"id": "l02_162", "section": "Dico: Zimmer", "fr": "une armoire", "g": "f", "ipa": "[ynaʁmwaʁ]", "de": "ein Schrank; ein Kasten"}, {"id": "l02_163", "section": "Dico: Zimmer", "fr": "un lit", "g": "m", "ipa": "[ɛ̃li]", "de": "ein Bett"}, {"id": "l02_164", "section": "Dico: Zimmer", "fr": "un bureau", "g": "m", "ipa": "[ɛ̃byʁo]", "de": "ein Schreibtisch"}, {"id": "l02_165", "section": "Dico: Zimmer", "fr": "un livre", "g": "m", "ipa": "[ɛ̃livʁ]", "de": "ein Buch"}, {"id": "l02_166", "section": "Dico: Zimmer", "fr": "une/des BD", "fr_tts": "une BD", "canon": "une_des_bd", "g": "f", "ipa": "[yn/debede]", "de": "ein Comic / Comics"}, {"id": "l02_167", "section": "Dico: Zimmer", "fr": "une guitare", "g": "f", "ipa": "[yngitaʁ]", "de": "eine Gitarre"}, {"id": "l02_168", "section": "Dico: Zimmer", "fr": "un poster", "g": "m", "ipa": "[ɛ̃pɔstɛʁ]", "de": "ein Poster"}, {"id": "l02_169", "section": "Dico: Zimmer", "fr": "un ordinateur", "g": "m", "ipa": "[ɛ̃nɔʁdinatœʁ]", "de": "ein Computer"}, {"id": "l02_170", "section": "Dico: Zimmer", "fr": "un ordinateur portable", "g": "m", "ipa": "[ɛ̃nɔʁdinatœʁpɔʁtabl]", "de": "ein Laptop"}, {"id": "l02_171", "section": "Dico: Zimmer", "fr": "une tablette", "g": "f", "ipa": "[yntablɛt]", "de": "ein Tablet"}, {"id": "l02_172", "section": "Dico: Zimmer", "fr": "des étagères (f., pl.)", "fr_tts": "des étagères", "g": "f", "ipa": "[dezetaʒɛʁ]", "de": "ein Regal", "note": "Korrektur: Im Buch steht fälschlich »(m., pl.)« – richtig ist weiblich (une étagère → f., pl.)."}, {"id": "l02_173", "section": "Dico: Zimmer", "fr": "une lampe", "g": "f", "ipa": "[ynlɑ̃p]", "de": "eine Lampe"}, {"id": "l02_174", "section": "Dico: Zimmer", "fr": "un tapis", "g": "m", "ipa": "[ɛ̃tapi]", "de": "ein Teppich"}, {"id": "l02_175", "section": "Dico: Zimmer", "fr": "une figurine", "g": "f", "ipa": "[ynfigyʁin]", "de": "eine (kleine) Figur"}, {"id": "l02_176", "section": "Dico: Viertel & Stadt", "fr": "un cinéma", "g": "m", "ipa": "[ɛ̃sinema]", "de": "ein Kino"}, {"id": "l02_177", "section": "Dico: Viertel & Stadt", "fr": "une boulangerie", "g": "f", "ipa": "[ynbulɑ̃ʒʁi]", "de": "eine Bäckerei"}, {"id": "l02_178", "section": "Dico: Viertel & Stadt", "fr": "un parc", "g": "m", "ipa": "[ɛ̃paʁk]", "de": "ein Park"}, {"id": "l02_179", "section": "Dico: Viertel & Stadt", "fr": "un restaurant", "g": "m", "ipa": "[ɛ̃ʁɛstɔʁɑ̃]", "de": "ein Restaurant"}, {"id": "l02_180", "section": "Dico: Viertel & Stadt", "fr": "un centre commercial", "g": "m", "ipa": "[ɛ̃sɑ̃tʁ(ə)kɔmɛʁsjal]", "de": "ein Einkaufszentrum"}, {"id": "l02_181", "section": "Dico: Viertel & Stadt", "fr": "une bibliothèque", "g": "f", "ipa": "[ynbiblijɔtɛk]", "de": "eine Bibliothek"}, {"id": "l02_182", "section": "Dico: Viertel & Stadt", "fr": "un kiosque", "g": "m", "ipa": "[ɛ̃kjɔsk]", "de": "ein Kiosk"}, {"id": "l02_183", "section": "Dico: Viertel & Stadt", "fr": "une piscine", "g": "f", "ipa": "[ynpisin]", "de": "ein Schwimmbad"}, {"id": "l02_184", "section": "Dico: Viertel & Stadt", "fr": "un terrain de foot", "g": "m", "ipa": "[ɛ̃tɛʁɛ̃dəfut]", "de": "ein Fußballplatz"}, {"id": "l02_185", "section": "Dico: Viertel & Stadt", "fr": "un gymnase", "g": "m", "ipa": "[ɛ̃ʒimnaz]", "de": "eine Turnhalle"}, {"id": "l02_186", "section": "Dico: Viertel & Stadt", "fr": "un théâtre", "g": "m", "ipa": "[ɛ̃teatʁ]", "de": "ein Theater"}, {"id": "l02_187", "section": "Dico: Viertel & Stadt", "fr": "une maison des jeunes", "g": "f", "ipa": "[ynmɛzɔ̃deʒœn]", "de": "ein Jugendhaus"}, {"id": "l02_188", "section": "Dico: Viertel & Stadt", "fr": "un club de foot", "g": "m", "ipa": "[ɛ̃klœbdəfut]", "de": "ein Fußballverein"}, {"id": "l02_189", "section": "Dico: Viertel & Stadt", "fr": "un club sportif", "g": "m", "ipa": "[ɛ̃klœbspɔʁtif]", "de": "ein Sportverein"}, {"id": "l02_190", "section": "Dico: Viertel & Stadt", "fr": "une école de musique", "g": "f", "ipa": "[ynekɔldəmyzik]", "de": "eine Musikschule"}, {"id": "l02_191", "section": "Dico: Viertel & Stadt", "fr": "un glacier", "g": "m", "ipa": "[ɛ̃glasje]", "de": "eine Eisdiele"}]}];
+    const BUILD_VERSION = "2195fa03";
 
     const KEYS = {
       progress: "vt_progress_v1",
-      settings: "vt_settings_v1",
+      starred: "vt_starred_v1",
+      settings: "vt_settings_v2",
       custom: "vt_custom_lessons_v1",
       theme: "vt_theme_v1"
     };
@@ -635,6 +815,7 @@
       "section": "Abschnitt 1",
       "fr": "französischer Eintrag exakt wie im Buch",
       "fr_tts": "optional, nur falls ohne Klammern/qn/qc vorgelesen werden soll",
+      "canon": "optional, nur bei gleicher französischer Schreibweise mit anderer Bedeutung",
       "g": "m oder f (optional, weglassen wenn kein Nomen)",
       "ipa": "[Lautschrift]",
       "de": "deutsche Bedeutung",
@@ -658,30 +839,44 @@
     };
 
     let progress = store.get(KEYS.progress, {});
+    let starredSet = new Set(store.get(KEYS.starred, []));
     let customLessons = store.get(KEYS.custom, []);
     let settings = Object.assign({
-      lesson: "all", section: "all", filter: "all",
-      dir: "de2fr", count: "20", audio: "reveal",
-      speed: "1", gender: true, ipa: true
+      selectedSections: null,
+      knownLessons: [],
+      filter: "all",
+      dir: "de2fr",
+      count: "20",
+      audio: "reveal",
+      speed: "1",
+      gender: true,
+      ipa: true
     }, store.get(KEYS.settings, {}));
 
+    let selectedSections = new Set(Array.isArray(settings.selectedSections) ? settings.selectedSections : []);
+    let knownLessons = new Set(Array.isArray(settings.knownLessons) ? settings.knownLessons : []);
+    let expandedLessons = new Set();
+    let canonGroups = new Map(); // canonKey -> [cardId, ...]
     let session = null;
+    let lastMode = "scope"; // "scope" | "hard"
     let frVoice = null;
+    let activeUtterance = null; // Schutz vor WebKit-GC auf iOS
 
     const $ = id => document.getElementById(id);
 
-    // --- Audio (Web Speech API, iOS-Safari-tauglich) ---
+    // --- Audio (Web Speech API, iOS-Safari-gehärtet) ---
     function pickFrenchVoice() {
       if (!("speechSynthesis" in window)) return;
       const voices = speechSynthesis.getVoices() || [];
       if (!voices.length) return;
       const fr = voices.filter(v => (v.lang || "").toLowerCase().startsWith("fr"));
       const frFR = fr.filter(v => v.lang.toLowerCase() === "fr-fr");
+      const pool = frFR.length ? frFR : fr;
+      const localPool = pool.filter(v => v.localService);
+      const searchPool = localPool.length ? localPool : pool;
       const preferred = ["thomas", "audrey", "aurelie", "amelie", "marie"];
-      const byName = (frFR.length ? frFR : fr).find(v =>
-        preferred.some(p => v.name.toLowerCase().includes(p))
-      );
-      frVoice = byName || frFR[0] || fr[0] || null;
+      const byName = searchPool.find(v => preferred.some(p => v.name.toLowerCase().includes(p)));
+      frVoice = byName || searchPool[0] || pool[0] || null;
     }
 
     function cleanForTts(text) {
@@ -698,12 +893,17 @@
       if (!("speechSynthesis" in window) || !text) return;
       const cleaned = cleanForTts(text);
       if (!cleaned) return;
+      if (!frVoice) pickFrenchVoice();
       const synth = window.speechSynthesis;
       if (synth.speaking || synth.pending) synth.cancel();
+      if (synth.paused) synth.resume();
       const u = new SpeechSynthesisUtterance(cleaned);
       u.lang = "fr-FR";
       if (frVoice) u.voice = frVoice;
       u.rate = parseFloat($("selSpeed").value || "1");
+      activeUtterance = u;
+      u.onend = () => { if (activeUtterance === u) activeUtterance = null; };
+      u.onerror = () => { if (activeUtterance === u) activeUtterance = null; };
       synth.speak(u);
     }
 
@@ -712,7 +912,16 @@
       speechSynthesis.onvoiceschanged = pickFrenchVoice;
     }
 
-    // --- Daten & Filter ---
+    // --- Kanonische Schlüssel & geteilter Lernstand bei Doppelungen ---
+    function canonKey(card) {
+      if (card.canon) return String(card.canon).toLowerCase().trim();
+      return cleanForTts(card.fr_tts || card.fr)
+        .toLowerCase()
+        .replace(/[!?.,;:«»"„“'’]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
     function allLessons() {
       const map = new Map();
       BUILTIN_LESSONS.forEach(l => map.set(l.id, Object.assign({ builtin: true }, l)));
@@ -720,31 +929,148 @@
       return Array.from(map.values());
     }
 
-    function getCardBox(id) {
-      return progress[id] ? (progress[id].box || 0) : 0;
-    }
-
-    function cardsForScope() {
-      const lId = $("selLesson").value;
-      const sec = $("selSection").value;
+    function lessonSections(lesson) {
+      const seen = new Set();
       const list = [];
-      for (const l of allLessons()) {
-        if (lId !== "all" && l.id !== lId) continue;
-        for (const c of l.cards) {
-          if (sec !== "all" && c.section !== sec) continue;
-          list.push(Object.assign({ lessonTitle: l.title }, c));
-        }
-      }
+      (lesson.sections || []).forEach(s => { if (s && !seen.has(s)) { seen.add(s); list.push(s); } });
+      lesson.cards.forEach(c => {
+        const s = c.section || "Allgemein";
+        if (!seen.has(s)) { seen.add(s); list.push(s); }
+      });
       return list;
     }
 
-    function filteredCards() {
+    function isMainSection(secName) {
+      return !/^(dico|zahlen|wochentage|on compte|les jours|les mois)/i.test(secName || "");
+    }
+
+    function secKey(lessonId, secName) {
+      return `${lessonId}::${secName}`;
+    }
+
+    function rebuildCanonIndex() {
+      canonGroups = new Map();
+      for (const l of allLessons()) {
+        for (const c of l.cards) {
+          const k = canonKey(c);
+          if (!canonGroups.has(k)) canonGroups.set(k, []);
+          canonGroups.get(k).push(c.id);
+        }
+      }
+    }
+
+    function getGroupIds(card) {
+      return canonGroups.get(canonKey(card)) || [card.id];
+    }
+
+    function getCardRecord(card) {
+      let best = null;
+      for (const id of getGroupIds(card)) {
+        const r = progress[id];
+        if (!r) continue;
+        if (!best || (r.ts || 0) > (best.ts || 0) || ((r.ts || 0) === (best.ts || 0) && (r.box || 0) > (best.box || 0))) {
+          best = r;
+        }
+      }
+      return best || { box: 0, ok: 0, bad: 0, ts: 0 };
+    }
+
+    function getCardBox(card) {
+      return getCardRecord(card).box || 0;
+    }
+
+    function saveCardRecord(card, rec) {
+      for (const id of getGroupIds(card)) {
+        progress[id] = Object.assign({}, rec);
+      }
+      store.set(KEYS.progress, progress);
+    }
+
+    function isStarred(card) {
+      return getGroupIds(card).some(id => starredSet.has(id));
+    }
+
+    function toggleStar(card) {
+      const ids = getGroupIds(card);
+      const next = !isStarred(card);
+      ids.forEach(id => {
+        if (next) starredSet.add(id);
+        else starredSet.delete(id);
+      });
+      store.set(KEYS.starred, Array.from(starredSet));
+      return next;
+    }
+
+    function isHardCard(card) {
+      if (isStarred(card)) return true;
+      const rec = getCardRecord(card);
+      if (rec.box === 1) return true;
+      if ((rec.bad || 0) > 0 && (rec.box || 0) < 3) return true;
+      return false;
+    }
+
+    // Doppelte im gewählten Pool zusammenführen (reichhaltigere Karte behalten)
+    function cardRichness(c) {
+      return (c.ex ? 4 : 0) + (c.ex_de ? 2 : 0) + (c.note ? 2 : 0) + (c.ipa ? 1 : 0);
+    }
+
+    function deduplicateCards(rawList) {
+      const byKey = new Map();
+      let dupCount = 0;
+      for (const c of rawList) {
+        const k = canonKey(c);
+        if (!byKey.has(k)) {
+          byKey.set(k, Object.assign({}, c));
+        } else {
+          dupCount++;
+          const prev = byKey.get(k);
+          if (cardRichness(c) > cardRichness(prev)) {
+            const merged = Object.assign({}, c);
+            if (!merged.note && prev.note) merged.note = prev.note;
+            if (!merged.ex && prev.ex) { merged.ex = prev.ex; merged.ex_de = prev.ex_de; }
+            byKey.set(k, merged);
+          } else {
+            if (!prev.note && c.note) prev.note = c.note;
+            if (!prev.ex && c.ex) { prev.ex = c.ex; prev.ex_de = c.ex_de; }
+          }
+        }
+      }
+      return { cards: Array.from(byKey.values()), dupCount };
+    }
+
+    function allCardsGlobal() {
+      const raw = [];
+      for (const l of allLessons()) {
+        for (const c of l.cards) {
+          raw.push(Object.assign({ lessonTitle: l.title, lessonId: l.id }, c));
+        }
+      }
+      return deduplicateCards(raw).cards;
+    }
+
+    function hardCardsGlobal() {
+      return allCardsGlobal().filter(isHardCard);
+    }
+
+    function cardsForScopeInfo() {
+      const raw = [];
+      for (const l of allLessons()) {
+        for (const c of l.cards) {
+          const s = c.section || "Allgemein";
+          if (!selectedSections.has(secKey(l.id, s))) continue;
+          raw.push(Object.assign({ lessonTitle: l.title, lessonId: l.id }, c));
+        }
+      }
+      return deduplicateCards(raw);
+    }
+
+    function filteredCards(scopeCards) {
       const f = $("selFilter").value;
-      return cardsForScope().filter(c => {
-        const b = getCardBox(c.id);
+      return scopeCards.filter(c => {
+        const b = getCardBox(c);
         if (f === "hard") return b <= 2;
         if (f === "new") return b === 0;
-        if (f === "box1") return b === 1;
+        if (f === "problem") return isHardCard(c);
         return true;
       });
     }
@@ -765,53 +1091,149 @@
       return "";
     }
 
-    // --- Setup UI ---
-    function populateLessons() {
+    // --- Lektions-Auswahlbaum ---
+    function syncSelectionWithLessons() {
+      rebuildCanonIndex();
       const lessons = allLessons();
-      const sel = $("selLesson");
-      const prev = settings.lesson || "all";
-      sel.innerHTML = "";
-      if (lessons.length > 1) {
-        const oAll = document.createElement("option");
-        oAll.value = "all";
-        oAll.textContent = `Alle Lektionen (${lessons.length})`;
-        sel.appendChild(oAll);
+      const validKeys = new Set();
+
+      for (const l of lessons) {
+        const secs = lessonSections(l);
+        secs.forEach(s => validKeys.add(secKey(l.id, s)));
+
+        // Neue Lektion: Hauptabschnitte automatisch vorwählen
+        if (!knownLessons.has(l.id)) {
+          const mains = secs.filter(isMainSection);
+          (mains.length ? mains : secs).forEach(s => selectedSections.add(secKey(l.id, s)));
+          knownLessons.add(l.id);
+        }
       }
-      lessons.forEach(l => {
-        const o = document.createElement("option");
-        o.value = l.id;
-        o.textContent = `${l.title} (${l.cards.length})${l.builtin ? "" : " ★"}`;
-        sel.appendChild(o);
-      });
-      sel.value = Array.from(sel.options).some(o => o.value === prev) ? prev : sel.options[0].value;
-      populateSections();
+
+      selectedSections = new Set(Array.from(selectedSections).filter(k => validKeys.has(k)));
+      saveSettings();
+      renderScopeTree();
+      updateStats();
     }
 
-    function populateSections() {
-      const lId = $("selLesson").value;
-      const secs = new Set();
-      allLessons().forEach(l => {
-        if (lId !== "all" && l.id !== lId) return;
-        (l.sections || []).forEach(s => secs.add(s));
-        l.cards.forEach(c => { if (c.section) secs.add(c.section); });
+    function renderScopeTree() {
+      const tree = $("scopeTree");
+      tree.innerHTML = "";
+      const lessons = allLessons();
+
+      lessons.forEach(l => {
+        const secs = lessonSections(l);
+        const secCounts = {};
+        l.cards.forEach(c => {
+          const s = c.section || "Allgemein";
+          secCounts[s] = (secCounts[s] || 0) + 1;
+        });
+
+        const selectedSecs = secs.filter(s => selectedSections.has(secKey(l.id, s)));
+        const selectedCardSum = selectedSecs.reduce((acc, s) => acc + (secCounts[s] || 0), 0);
+
+        const cardEl = document.createElement("div");
+        cardEl.className = "lesson-card";
+
+        const row = document.createElement("div");
+        row.className = "lesson-row";
+
+        const label = document.createElement("label");
+        label.className = "lesson-check-label";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = selectedSecs.length === secs.length && secs.length > 0;
+        cb.indeterminate = selectedSecs.length > 0 && selectedSecs.length < secs.length;
+        cb.onchange = () => {
+          secs.forEach(s => {
+            const k = secKey(l.id, s);
+            if (cb.checked) selectedSections.add(k);
+            else selectedSections.delete(k);
+          });
+          saveSettings();
+          renderScopeTree();
+          updateStats();
+        };
+
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = `${l.title}${l.builtin ? "" : " ★"}`;
+
+        const cntSpan = document.createElement("span");
+        cntSpan.className = "lesson-count";
+        cntSpan.textContent = `${selectedCardSum}/${l.cards.length}`;
+
+        label.append(cb, titleSpan, cntSpan);
+
+        const isExp = expandedLessons.has(l.id);
+        const expBtn = document.createElement("button");
+        expBtn.type = "button";
+        expBtn.className = "expand-btn";
+        expBtn.textContent = isExp ? `Abschnitte ▴` : `Abschnitte (${secs.length}) ▾`;
+        expBtn.onclick = () => {
+          if (expandedLessons.has(l.id)) expandedLessons.delete(l.id);
+          else expandedLessons.add(l.id);
+          renderScopeTree();
+        };
+
+        row.append(label, expBtn);
+        cardEl.appendChild(row);
+
+        if (isExp) {
+          const secList = document.createElement("div");
+          secList.className = "sec-list";
+          secs.forEach(s => {
+            const k = secKey(l.id, s);
+            const sLab = document.createElement("label");
+            sLab.className = "sec-check-label";
+            const left = document.createElement("span");
+            left.className = "sec-left";
+            const scb = document.createElement("input");
+            scb.type = "checkbox";
+            scb.checked = selectedSections.has(k);
+            scb.onchange = () => {
+              if (scb.checked) selectedSections.add(k);
+              else selectedSections.delete(k);
+              saveSettings();
+              renderScopeTree();
+              updateStats();
+            };
+            const nameSpan = document.createElement("span");
+            nameSpan.textContent = s;
+            left.append(scb, nameSpan);
+
+            const scnt = document.createElement("span");
+            scnt.className = "sec-cnt";
+            scnt.textContent = secCounts[s] || 0;
+
+            sLab.append(left, scnt);
+            secList.appendChild(sLab);
+          });
+          cardEl.appendChild(secList);
+        }
+
+        tree.appendChild(cardEl);
       });
-      const sel = $("selSection");
-      const prev = settings.section || "all";
-      sel.innerHTML = `<option value="all">Alle Abschnitte</option>`;
-      secs.forEach(s => {
-        const o = document.createElement("option");
-        o.value = s;
-        o.textContent = s;
-        sel.appendChild(o);
-      });
-      sel.value = Array.from(sel.options).some(o => o.value === prev) ? prev : "all";
+    }
+
+    function selectPreset(mode) {
+      selectedSections.clear();
+      for (const l of allLessons()) {
+        const secs = lessonSections(l);
+        if (mode === "all") {
+          secs.forEach(s => selectedSections.add(secKey(l.id, s)));
+        } else if (mode === "main") {
+          secs.filter(isMainSection).forEach(s => selectedSections.add(secKey(l.id, s)));
+        }
+      }
+      saveSettings();
+      renderScopeTree();
       updateStats();
     }
 
     function saveSettings() {
       settings = {
-        lesson: $("selLesson").value,
-        section: $("selSection").value,
+        selectedSections: Array.from(selectedSections),
+        knownLessons: Array.from(knownLessons),
         filter: $("selFilter").value,
         dir: $("selDir").value,
         count: $("selCount").value,
@@ -824,20 +1246,30 @@
     }
 
     function updateStats() {
-      const scope = cardsForScope();
+      const hardAll = hardCardsGlobal();
+      $("hardCount").textContent = hardAll.length;
+      $("btnStartHard").disabled = hardAll.length === 0;
+
+      const { cards: scope, dupCount } = cardsForScopeInfo();
       const counts = [0, 0, 0, 0, 0];
-      scope.forEach(c => counts[Math.min(4, getCardBox(c.id))]++);
+      scope.forEach(c => counts[Math.min(4, getCardBox(c))]++);
       const labels = ["Neu", "Box 1", "Box 2", "Box 3", "Box 4"];
       $("boxStats").innerHTML = counts.map((n, i) =>
         `<div class="stat-pill"><strong>${n}</strong>${labels[i]}</div>`
       ).join("");
 
-      const pool = filteredCards();
+      const pool = filteredCards(scope);
       const limit = parseInt($("selCount").value, 10);
       const take = Math.min(pool.length, limit);
-      $("matchInfo").textContent = pool.length
-        ? `${take} von ${pool.length} passenden Vokabeln in dieser Runde`
-        : "Keine Vokabeln für diesen Filter gefunden.";
+      const dupNote = dupCount > 0 ? ` (${dupCount} Doppelte zusammengefasst)` : "";
+
+      if (!scope.length) {
+        $("matchInfo").textContent = "Bitte mindestens eine Lektion oder Unterteilung anhaken.";
+      } else if (!pool.length) {
+        $("matchInfo").textContent = "Keine Vokabeln für diesen Filter gefunden.";
+      } else {
+        $("matchInfo").textContent = `${take} von ${pool.length} passenden Vokabeln in dieser Runde${dupNote}`;
+      }
       $("btnStart").disabled = pool.length === 0;
     }
 
@@ -851,7 +1283,6 @@
 
     // --- Training ---
     function buildMixedDirs(n) {
-      // Gemischte Paare garantieren 50/50-Verteilung und max. 2 gleiche Richtungen am Stück
       const dirs = [];
       for (let i = 0; i < n; i += 2) {
         const pair = Math.random() < 0.5 ? ["de2fr", "fr2de"] : ["fr2de", "de2fr"];
@@ -861,16 +1292,19 @@
       return dirs;
     }
 
-    function startRound() {
+    function startRound(mode = "scope") {
       saveSettings();
-      const pool = filteredCards();
+      lastMode = mode;
+      const pool = mode === "hard"
+        ? hardCardsGlobal()
+        : filteredCards(cardsForScopeInfo().cards);
       if (!pool.length) return;
 
       // Priorität: Box 1 (schwierig) -> Box 0 (neu) -> Box 2 -> Box 3 -> Box 4
       const order = [1, 0, 2, 3, 4];
       const prioritized = [];
       order.forEach(b => {
-        prioritized.push(...shuffle(pool.filter(c => getCardBox(c.id) === b)));
+        prioritized.push(...shuffle(pool.filter(c => getCardBox(c) === b)));
       });
 
       const limit = parseInt(settings.count, 10);
@@ -882,6 +1316,7 @@
       }));
 
       session = {
+        mode,
         queue: chosen,
         totalInitial: chosen.length,
         doneCount: 0,
@@ -894,6 +1329,13 @@
       nextCard(true);
     }
 
+    function updateStarButton(card) {
+      const active = isStarred(card);
+      const btn = $("btnStarCard");
+      btn.classList.toggle("active", active);
+      btn.textContent = active ? "★" : "☆";
+    }
+
     function nextCard(isUserGesture) {
       if (!session.queue.length) {
         finishRound();
@@ -903,16 +1345,17 @@
       session.revealed = false;
 
       const { card, dir } = session.current;
-      const box = getCardBox(card.id);
+      const box = getCardBox(card);
       const isFrQ = dir === "fr2de";
 
       $("progText").textContent = `${Math.min(session.doneCount + 1, session.totalInitial)} / ${session.totalInitial}`;
       const extra = session.queue.length + 1 - (session.totalInitial - session.doneCount);
-      $("progQueue").textContent = extra > 0 ? `+${extra} Wiederholung` : "";
+      $("progQueue").textContent = extra > 0 ? `+${extra} Wiederholung` : (session.mode === "hard" ? "★ Schwere Wörter" : "");
       $("progBar").style.width = `${(session.doneCount / session.totalInitial) * 100}%`;
 
       $("badgeSection").textContent = `${card.lessonTitle} · ${card.section || ""}`.replace(/ · $/, "");
       $("badgeBox").textContent = box === 0 ? "Neu" : `Box ${box}`;
+      updateStarButton(card);
 
       $("promptLang").textContent = isFrQ ? "Französisch" : "Deutsch";
       $("promptMain").textContent = isFrQ ? card.fr : card.de;
@@ -975,44 +1418,49 @@
     function rateCard(level) {
       if (!session || !session.revealed) return;
       const { card } = session.current;
-      const rec = progress[card.id] || { box: 0, ok: 0, bad: 0 };
+      const rec = Object.assign({}, getCardRecord(card));
+      const cKey = canonKey(card);
 
       if (level === "again") {
         rec.box = 1;
-        rec.bad++;
+        rec.bad = (rec.bad || 0) + 1;
         session.stats.again++;
-        session.failedSet.add(card.id);
+        session.failedSet.add(cKey);
         const offset = Math.min(session.queue.length, 2 + Math.floor(Math.random() * 2));
         session.queue.splice(offset, 0, session.current);
       } else if (level === "unsure") {
         rec.box = rec.box === 0 ? 1 : (rec.box === 4 ? 3 : rec.box);
         session.stats.unsure++;
-        if (session.failedSet.has(card.id)) session.failedSet.delete(card.id);
+        if (session.failedSet.has(cKey)) session.failedSet.delete(cKey);
         session.doneCount++;
       } else {
-        rec.ok++;
+        rec.ok = (rec.ok || 0) + 1;
         session.stats.good++;
-        if (session.failedSet.has(card.id)) {
+        if (session.failedSet.has(cKey)) {
           rec.box = Math.max(1, rec.box);
-          session.failedSet.delete(card.id);
+          session.failedSet.delete(cKey);
         } else {
-          rec.box = Math.min(4, rec.box + 1);
+          rec.box = Math.min(4, (rec.box || 0) + 1);
         }
         session.doneCount++;
       }
 
       rec.ts = Date.now();
-      progress[card.id] = rec;
-      store.set(KEYS.progress, progress);
+      saveCardRecord(card, rec);
       nextCard(true);
     }
 
     function finishRound() {
       $("progBar").style.width = "100%";
       const s = session.stats;
+      const modeLabel = session.mode === "hard" ? "Schwere-Wörter-Runde · " : "";
       $("doneSummary").textContent =
-        `${session.totalInitial} Vokabeln abgeschlossen · ` +
+        `${modeLabel}${session.totalInitial} Vokabeln abgeschlossen · ` +
         `Gewusst: ${s.good} · Unsicher: ${s.unsure} · Nochmal: ${s.again}`;
+      const canRestart = session.mode === "hard"
+        ? hardCardsGlobal().length > 0
+        : filteredCards(cardsForScopeInfo().cards).length > 0;
+      $("btnRestart").disabled = !canRestart;
       showView("done");
     }
 
@@ -1049,6 +1497,7 @@
           section: String(c.section || "Allgemein"),
           fr: String(c.fr).trim(),
           fr_tts: c.fr_tts ? String(c.fr_tts).trim() : undefined,
+          canon: c.canon ? String(c.canon).trim() : undefined,
           g: c.g === "m" || c.g === "f" ? c.g : undefined,
           ipa: c.ipa ? String(c.ipa).trim() : "",
           de: String(c.de).trim(),
@@ -1073,10 +1522,8 @@
         if (idx >= 0) customLessons[idx] = parsed;
         else customLessons.push(parsed);
         store.set(KEYS.custom, customLessons);
-        settings.lesson = parsed.id;
-        settings.section = "all";
-        store.set(KEYS.settings, settings);
-        populateLessons();
+        knownLessons.delete(parsed.id); // Neu als bekannt anwählen
+        syncSelectionWithLessons();
         renderCustomLessons();
         $("txtImportJson").value = "";
         msg.textContent = `✓ „${parsed.title}“ mit ${parsed.cards.length} Vokabeln importiert.`;
@@ -1103,7 +1550,7 @@
         del.onclick = () => {
           customLessons = customLessons.filter(x => x.id !== l.id);
           store.set(KEYS.custom, customLessons);
-          populateLessons();
+          syncSelectionWithLessons();
           renderCustomLessons();
         };
         row.append(span, del);
@@ -1112,8 +1559,9 @@
     }
 
     function renderVocabList() {
-      const cards = cardsForScope();
-      $("listFilterInfo").textContent = `${cards.length} Vokabeln in der aktuellen Auswahl`;
+      const { cards, dupCount } = cardsForScopeInfo();
+      const dupText = dupCount > 0 ? ` (${dupCount} Doppelte zusammengefasst)` : "";
+      $("listFilterInfo").textContent = `${cards.length} Vokabeln in der aktuellen Auswahl${dupText}`;
       const body = $("vocabListBody");
       body.innerHTML = "";
       cards.forEach(c => {
@@ -1125,15 +1573,30 @@
         const gc = genderClass(c);
         if (gc) strong.className = gc;
         const sm = document.createElement("small");
-        const b = getCardBox(c.id);
-        sm.textContent = `${c.de} · ${b === 0 ? "Neu" : "Box " + b}`;
+        const b = getCardBox(c);
+        sm.textContent = `${c.de} · ${c.lessonTitle} (${c.section}) · ${b === 0 ? "Neu" : "Box " + b}`;
         left.append(strong, sm);
 
-        const btn = document.createElement("button");
-        btn.className = "speak-btn";
-        btn.textContent = "🔊";
-        btn.onclick = () => speakFr(c.fr_tts || c.fr);
-        row.append(left, btn);
+        const acts = document.createElement("div");
+        acts.className = "vlist-actions";
+
+        const starBtn = document.createElement("button");
+        starBtn.className = "star-btn" + (isStarred(c) ? " active" : "");
+        starBtn.textContent = isStarred(c) ? "★" : "☆";
+        starBtn.onclick = () => {
+          const on = toggleStar(c);
+          starBtn.classList.toggle("active", on);
+          starBtn.textContent = on ? "★" : "☆";
+          updateStats();
+        };
+
+        const spkBtn = document.createElement("button");
+        spkBtn.className = "speak-btn";
+        spkBtn.textContent = "🔊";
+        spkBtn.onclick = () => speakFr(c.fr_tts || c.fr);
+
+        acts.append(starBtn, spkBtn);
+        row.append(left, acts);
         body.appendChild(row);
       });
     }
@@ -1161,16 +1624,26 @@
     $("tabList").onclick = () => switchTab("list");
     $("tabBackup").onclick = () => switchTab("backup");
 
-    $("selLesson").onchange = () => { settings.section = "all"; populateSections(); saveSettings(); };
-    ["selSection", "selFilter", "selDir", "selCount", "selAudio", "selSpeed", "chkGender", "chkIpa"]
+    $("btnSelMain").onclick = () => selectPreset("main");
+    $("btnSelAll").onclick = () => selectPreset("all");
+    $("btnSelNone").onclick = () => selectPreset("none");
+
+    ["selFilter", "selDir", "selCount", "selAudio", "selSpeed", "chkGender", "chkIpa"]
       .forEach(id => $(id).onchange = () => { saveSettings(); updateStats(); });
 
-    $("btnStart").onclick = startRound;
-    $("btnRestart").onclick = startRound;
+    $("btnStart").onclick = () => startRound("scope");
+    $("btnStartHard").onclick = () => startRound("hard");
+    $("btnRestart").onclick = () => startRound(lastMode);
     $("btnToSetup").onclick = () => showView("setup");
     $("btnBack").onclick = () => {
       if ("speechSynthesis" in window) speechSynthesis.cancel();
       showView("setup");
+    };
+
+    $("btnStarCard").onclick = () => {
+      if (!session || !session.current) return;
+      toggleStar(session.current.card);
+      updateStarButton(session.current.card);
     };
 
     $("btnReveal").onclick = revealCard;
@@ -1204,7 +1677,13 @@
     };
 
     $("btnExportBackup").onclick = () => {
-      const payload = { version: 1, exportedAt: new Date().toISOString(), progress, customLessons };
+      const payload = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        progress,
+        starred: Array.from(starredSet),
+        customLessons
+      };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -1220,11 +1699,15 @@
         try {
           const data = JSON.parse(txt);
           if (data.progress) { progress = data.progress; store.set(KEYS.progress, progress); }
+          if (Array.isArray(data.starred)) {
+            starredSet = new Set(data.starred);
+            store.set(KEYS.starred, Array.from(starredSet));
+          }
           if (Array.isArray(data.customLessons)) {
             customLessons = data.customLessons;
             store.set(KEYS.custom, customLessons);
           }
-          populateLessons();
+          syncSelectionWithLessons();
           $("backupMsg").className = "msg";
           $("backupMsg").textContent = "✓ Backup wiederhergestellt.";
         } catch (err) {
@@ -1235,11 +1718,13 @@
       e.target.value = "";
     };
     $("btnResetProgress").onclick = () => {
-      if (!confirm("Gesamten Lernstand wirklich löschen?")) return;
+      if (!confirm("Gesamten Lernstand und gemerkte Wörter (★) wirklich löschen?")) return;
       progress = {};
+      starredSet.clear();
       store.set(KEYS.progress, progress);
+      store.set(KEYS.starred, []);
       updateStats();
-      $("backupMsg").textContent = "Lernstand zurückgesetzt.";
+      $("backupMsg").textContent = "Lernstand & ★ zurückgesetzt.";
     };
 
     // Tastaturkürzel für PC
@@ -1264,6 +1749,9 @@
         speakFr(session.current.card.ex);
       } else if (k === "u" && session.revealed && session.current.card.ex_de) {
         toggleExTranslation();
+      } else if (k === "s" && session.current) {
+        toggleStar(session.current.card);
+        updateStarButton(session.current.card);
       }
     });
 
@@ -1276,7 +1764,7 @@
     $("selSpeed").value = settings.speed;
     $("chkGender").checked = !!settings.gender;
     $("chkIpa").checked = !!settings.ipa;
-    populateLessons();
+    syncSelectionWithLessons();
 
     // Service Worker nur unter HTTPS aktivieren; lokal (localhost/HTTP) alte SWs & Caches leeren
     if ("serviceWorker" in navigator) {

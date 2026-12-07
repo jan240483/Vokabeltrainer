@@ -1,4 +1,4 @@
-const CACHE = "vokabeltrainer-4cab6acf";
+const CACHE = "vokabeltrainer-2195fa03";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
