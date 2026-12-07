@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Vokabeln">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Vokabeltrainer</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --masc: #1d4ed8;
+      --fem: #c2410c;
+      --bad: #dc2626;
+      --mid: #d97706;
+      --good: #16a34a;
+      --note-bg: #ecfdf5;
+      --note-text: #065f46;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #3b82f6;
+      --accent-soft: #1e3a5f;
+      --masc: #60a5fa;
+      --fem: #fb923c;
+      --bad: #ef4444;
+      --mid: #f59e0b;
+      --good: #22c55e;
+      --note-bg: #064e3b;
+      --note-text: #d1fae5;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      touch-action: manipulation;
+    }
+    .shell {
+      width: 100%;
+      max-width: 620px;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 16px 20px;
+      gap: 14px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.1rem; }
+    .hdr-actions { display: flex; gap: 8px; }
+    button, select, textarea { font: inherit; color: inherit; }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 12px;
+      min-width: 42px;
+      height: 42px;
+      padding: 0 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .icon-btn:active { transform: scale(0.97); }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hidden { display: none !important; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 420px) { .grid-2 { grid-template-columns: 1fr; } }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      min-height: 44px;
+    }
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    .toggles label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .stat-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .stat-pill strong { display: block; font-size: 1.05rem; color: var(--text); }
+    .btn-primary {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary:active:not(:disabled) { transform: scale(0.985); }
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-height: 44px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .match-info {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 14px 0 10px;
+    }
+
+    /* Trainingsansicht */
+    .prog-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .prog-track { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0; background: var(--accent); transition: width 0.2s ease; }
+
+    .flashcard {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 330px;
+      gap: 16px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.neutral { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+    .card-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 4px;
+    }
+    .lang-tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .word-main { font-size: clamp(1.55rem, 5vw, 2.2rem); font-weight: 800; line-height: 1.25; }
+    .word-m { color: var(--masc); }
+    .word-f { color: var(--fem); }
+    .ipa { font-size: 0.96rem; color: var(--muted); font-family: "Segoe UI", system-ui, sans-serif; }
+    .speak-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 99px;
+      padding: 7px 14px;
+      min-height: 38px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .divider { width: 100%; height: 1px; background: var(--border); margin: 4px 0; }
+    .answer-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+    }
+    .ex-box {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+    .ex-box.clickable { cursor: pointer; }
+    .ex-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ex-box em { font-style: italic; }
+    .ex-hint {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .ex-de {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .note-box {
+      width: 100%;
+      background: var(--note-bg);
+      color: var(--note-text);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      text-align: left;
+      line-height: 1.35;
+    }
+
+    .action-bar { margin-top: auto; padding-top: 4px; }
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .rate-btn {
+      border: none;
+      border-radius: 14px;
+      min-height: 58px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px;
+    }
+    .rate-btn small { font-size: 0.72rem; font-weight: 500; opacity: 0.9; }
+    .rate-bad { background: var(--bad); }
+    .rate-mid { background: var(--mid); }
+    .rate-good { background: var(--good); }
+    .rate-btn:active { transform: scale(0.97); }
+
+    .kbd-hint {
+      display: none;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .kbd-hint { display: block; }
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 11px 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--card); }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    textarea.json-in {
+      width: 100%;
+      min-height: 150px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      resize: vertical;
+    }
+    .row-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .msg { font-size: 0.85rem; color: var(--accent); min-height: 1.1em; }
+    .msg.err { color: var(--bad); }
+    .vlist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .vlist-item small { color: var(--muted); display: block; }
+    .file-label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .file-label input { display: none; }
+    .custom-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+    .ver-tag { font-size: 0.72rem; color: var(--muted); font-weight: 500; margin-left: 6px; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <button id="btnBack" class="icon-btn hidden" aria-label="Zurück">←</button>
+        <span>Vokabeltrainer</span>
+      </div>
+      <div class="hdr-actions">
+        <button id="btnManage" class="icon-btn">Lektionen</button>
+        <button id="btnTheme" class="icon-btn" aria-label="Farbschema">☾</button>
+      </div>
+    </header>
+
+    <!-- START / SETUP -->
+    <main id="viewSetup" class="panel">
+      <div class="grid-2">
+        <label class="field">
+          Lektion
+          <select id="selLesson"></select>
+        </label>
+        <label class="field">
+          Abschnitt
+          <select id="selSection"></select>
+        </label>
+        <label class="field">
+          Auswahl
+          <select id="selFilter">
+            <option value="all">Alle (priorisiert)</option>
+            <option value="hard">Nur neue &amp; schwierige (Box 0–2)</option>
+            <option value="new">Nur neue (Box 0)</option>
+            <option value="box1">Nur „Nochmal“ (Box 1)</option>
+          </select>
+        </label>
+        <label class="field">
+          Richtung
+          <select id="selDir">
+            <option value="de2fr">Deutsch → Französisch</option>
+            <option value="fr2de">Französisch → Deutsch</option>
+            <option value="mix">Gemischt</option>
+          </select>
+        </label>
+        <label class="field">
+          Rundengröße
+          <select id="selCount">
+            <option value="10">10 Karten</option>
+            <option value="20" selected>20 Karten</option>
+            <option value="999">Alle passenden</option>
+          </select>
+        </label>
+        <label class="field">
+          Auto-Vorlesen (FR)
+          <select id="selAudio">
+            <option value="off">Aus (nur per Klick)</option>
+            <option value="reveal" selected>Bei Auflösung</option>
+            <option value="always">Sobald FR sichtbar</option>
+          </select>
+        </label>
+        <label class="field">
+          Sprechtempo
+          <select id="selSpeed">
+            <option value="1">Normal (1,0×)</option>
+            <option value="0.75">Langsam (0,75×)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="toggles">
+        <label><input type="checkbox" id="chkGender" checked> Genus farbig (m/f)</label>
+        <label><input type="checkbox" id="chkIpa" checked> Lautschrift zeigen</label>
+      </div>
+
+      <div id="boxStats" class="stats-row"></div>
+      <div id="matchInfo" class="match-info"></div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button id="btnStart" class="btn-primary">Training starten</button>
+        <button id="btnList" class="btn-secondary">Vokabelliste ansehen</button>
+      </div>
+    </main>
+
+    <!-- TRAINING -->
+    <section id="viewTrain" class="hidden" style="display:flex; flex-direction:column; gap:12px; flex:1;">
+      <div class="prog-wrap">
+        <div class="prog-meta">
+          <span id="progText">1 / 20</span>
+          <span id="progQueue"></span>
+        </div>
+        <div class="prog-track"><div id="progBar" class="prog-fill"></div></div>
+      </div>
+
+      <div class="panel flashcard">
+        <div class="card-top">
+          <span id="badgeSection" class="badge">Entrée</span>
+          <span id="badgeBox" class="badge neutral">Neu</span>
+        </div>
+
+        <div class="card-center">
+          <div id="promptLang" class="lang-tag">Deutsch</div>
+          <div id="promptMain" class="word-main"></div>
+          <div id="promptIpa" class="ipa hidden"></div>
+          <button id="btnSpeakQ" class="speak-btn hidden">🔊 Vorlesen</button>
+
+          <div id="answerArea" class="answer-box hidden">
+            <div class="divider"></div>
+            <div id="answerLang" class="lang-tag">Französisch</div>
+            <div id="answerMain" class="word-main"></div>
+            <div id="answerIpa" class="ipa hidden"></div>
+            <button id="btnSpeakA" class="speak-btn hidden">🔊 Vorlesen</button>
+
+            <div id="answerExWrap" class="ex-box hidden">
+              <div id="answerExText" class="ex-text">
+                <em id="answerEx"></em>
+                <span id="answerExHint" class="ex-hint hidden">→ Übersetzung antippen</span>
+                <span id="answerExDe" class="ex-de hidden"></span>
+              </div>
+              <button id="btnSpeakEx" class="speak-btn" aria-label="Beispielsatz vorlesen">🔊</button>
+            </div>
+            <div id="answerNote" class="note-box hidden"></div>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button id="btnReveal" class="btn-primary">Auflösen</button>
+          <div id="rateRow" class="rate-grid hidden">
+            <button id="btnAgain" class="rate-btn rate-bad">Nochmal<small>kommt gleich wieder</small></button>
+            <button id="btnUnsure" class="rate-btn rate-mid">Unsicher<small>Box bleibt</small></button>
+            <button id="btnGood" class="rate-btn rate-good">Gewusst<small>Box hoch</small></button>
+          </div>
+          <div class="kbd-hint">Tasten: Leertaste = Auflösen · 1/2/3 = Bewerten · V = Wort · B = Beispiel · U = Übersetzung</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUNDE FERTIG -->
+    <section id="viewDone" class="panel hidden" style="text-align:center; padding:28px 20px;">
+      <h2 style="margin:0 0 8px;">Runde geschafft!</h2>
+      <p id="doneSummary" style="color:var(--muted); margin:0 0 20px; line-height:1.5;"></p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button id="btnRestart" class="btn-primary">Nächste Runde starten</button>
+        <button id="btnToSetup" class="btn-secondary">Zur Übersicht</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: LEKTIONEN / BACKUP / LISTE -->
+  <div id="modalManage" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <span>Lektionen &amp; Daten <span id="buildTag" class="ver-tag"></span></span>
+        <button id="btnCloseManage" class="icon-btn" aria-label="Schließen">✕</button>
+      </div>
+      <div class="tabs">
+        <button id="tabImport" class="tab-btn active">Foto / Import</button>
+        <button id="tabList" class="tab-btn">Liste</button>
+        <button id="tabBackup" class="tab-btn">Backup</button>
+      </div>
+      <div class="modal-body">
+        <div id="paneImport">
+          <p style="margin:0; color:var(--muted); line-height:1.45;">
+            Neue Buchseite fotografieren, mit dem Prompt in den Chat laden und das fertige JSON hier einfügen (oder als <code>.json</code> in <code>data/</code> speichern und neu bauen).
+          </p>
+          <div class="row-wrap">
+            <button id="btnCopyPrompt" class="btn-secondary">📋 Foto-Prompt kopieren</button>
+            <label class="btn-secondary file-label">
+              📂 JSON-Datei laden
+              <input type="file" id="fileImportJson" accept=".json,application/json">
+            </label>
+          </div>
+          <textarea id="txtImportJson" class="json-in" placeholder='{"id":"lecon_03","title":"Leçon 3","cards":[...]}'></textarea>
+          <button id="btnDoImport" class="btn-primary" style="min-height:44px; font-size:0.95rem;">Lektion importieren</button>
+          <div id="importMsg" class="msg"></div>
+          <div id="customLessonsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <div id="paneList" class="hidden">
+          <div id="listFilterInfo" style="color:var(--muted); font-size:0.85rem;"></div>
+          <div id="vocabListBody"></div>
+        </div>
+
+        <div id="paneBackup" class="hidden">
+          <p style="margin:0; color:var(--muted); line-height:1.45;">
+            Lernstand und importierte Lektionen liegen lokal in diesem Browser. Über Export/Import kannst du den Stand zwischen PC, iPhone und iPad übertragen.
+          </p>
+          <div class="row-wrap">
+            <button id="btnExportBackup" class="btn-secondary">⬇ Backup speichern</button>
+            <label class="btn-secondary file-label">
+              ⬆ Backup laden
+              <input type="file" id="fileImportBackup" accept=".json,application/json">
+            </label>
+          </div>
+          <hr style="width:100%; border:none; border-top:1px solid var(--border);">
+          <button id="btnResetProgress" class="btn-secondary" style="color:var(--bad); border-color:var(--bad);">Lernstand zurücksetzen</button>
+          <div id="backupMsg" class="msg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BUILTIN_LESSONS = [{"id": "lecon_02", "title": "Leçon 2", "language": "fr-FR", "sections": ["Entrée", "Atelier A"], "cards": [{"id": "l02_001", "section": "Entrée", "fr": "chez", "ipa": "[ʃe]", "de": "bei"}, {"id": "l02_002", "section": "Entrée", "fr": "un quartier", "g": "m", "ipa": "[ɛ̃kaʁtje]", "de": "ein (Stadt-)Viertel", "ex": "Les Batignolles, c'est mon quartier.", "ex_de": "Les Batignolles, das ist mein Viertel.", "note": "[kaʁtje] Achte auf die Aussprache!"}, {"id": "l02_003", "section": "Entrée", "fr": "un endroit préféré", "g": "m", "ipa": "[ɛ̃nɑ̃dʁwapʁefeʁe]", "de": "ein Lieblingsort", "ex": "La boulangerie Mercier, c'est mon endroit préféré.", "ex_de": "Die Bäckerei Mercier, das ist mein Lieblingsort."}, {"id": "l02_004", "section": "Entrée", "fr": "après", "ipa": "[apʁɛ]", "de": "nach; danach"}, {"id": "l02_005", "section": "Entrée", "fr": "le skate", "g": "m", "ipa": "[ləskɛt]", "de": "das Skateboardfahren; das Skateboard", "ex": "Le skate, c'est cool !", "ex_de": "Skateboardfahren ist cool!"}, {"id": "l02_006", "section": "Entrée", "fr": "ou", "ipa": "[u]", "de": "oder", "note": "Gleiche Aussprache: ou = »oder«, où = »wo«"}, {"id": "l02_007", "section": "Entrée", "fr": "ou bien", "ipa": "[ubjɛ̃]", "de": "oder auch"}, {"id": "l02_008", "section": "Entrée", "fr": "un centre commercial", "g": "m", "ipa": "[ɛ̃sɑ̃tʁ(ə)kɔmɛʁsjal]", "de": "ein Einkaufszentrum", "ex": "Dans notre quartier, il y a un centre commercial.", "ex_de": "In unserem Viertel gibt es ein Einkaufszentrum."}, {"id": "l02_009", "section": "Entrée", "fr": "un magasin", "g": "m", "ipa": "[ɛ̃magazɛ̃]", "de": "ein Geschäft", "ex": "Mon père a un magasin.", "ex_de": "Mein Vater hat ein Geschäft."}, {"id": "l02_010", "section": "Entrée", "fr": "un cinéma (fam.: un ciné)", "fr_tts": "un cinéma", "g": "m", "ipa": "[ɛ̃sinema]", "de": "ein Kino", "note": "(E) cinema"}, {"id": "l02_011", "section": "Entrée", "fr": "souvent", "ipa": "[suvɑ̃]", "de": "oft"}, {"id": "l02_012", "section": "Entrée", "fr": "un restaurant", "g": "m", "ipa": "[ɛ̃ʁɛstɔʁɑ̃]", "de": "ein Restaurant", "ex": "Dans la rue Truffaut, il y a un restaurant.", "ex_de": "In der Rue Truffaut gibt es ein Restaurant."}, {"id": "l02_013", "section": "Entrée", "fr": "C'est chez moi.", "ipa": "[sɛʃemwa]", "de": "Das ist mein Zuhause.; Da wohne ich."}, {"id": "l02_014", "section": "Entrée", "fr": "entrer", "ipa": "[ɑ̃tʁe]", "de": "eintreten; hereinkommen"}, {"id": "l02_015", "section": "Entrée", "fr": "un lit", "g": "m", "ipa": "[ɛ̃li]", "de": "ein Bett"}, {"id": "l02_016", "section": "Entrée", "fr": "une armoire", "g": "f", "ipa": "[ynaʁmwaʁ]", "de": "ein Schrank; ein Kasten"}, {"id": "l02_017", "section": "Entrée", "fr": "un bureau", "g": "m", "ipa": "[ɛ̃byʁo]", "de": "hier: ein Schreibtisch", "ex": "Dans la chambre de Maxime et Enzo, il y a deux lits, deux armoires et deux bureaux.", "ex_de": "Im Zimmer von Maxime und Enzo stehen zwei Betten, zwei Schränke und zwei Schreibtische.", "note": "Nomen auf »-eau« bilden den Plural mit »-x«: un bureau – des bureaux"}, {"id": "l02_018", "section": "Entrée", "fr": "habiter", "ipa": "[abite]", "de": "wohnen", "ex": "J'habite à Paris.", "ex_de": "Ich wohne in Paris.", "note": "(L) habitare"}, {"id": "l02_019", "section": "Entrée", "fr": "un appartement", "g": "m", "ipa": "[ɛ̃napaʁtəmɑ̃]", "de": "eine Wohnung", "ex": "Voilà mon appartement. On entre ?", "ex_de": "Hier ist meine Wohnung. Gehen wir rein?", "note": "(F) appartement; (E) apartment"}, {"id": "l02_020", "section": "Entrée", "fr": "une pièce", "g": "f", "ipa": "[ynpjɛs]", "de": "ein Zimmer", "ex": "La famille Mercier habite dans un appartement de quatre pièces.", "ex_de": "Familie Mercier wohnt in einer Vierzimmerwohnung.", "note": "Allgemeines Wort für „Zimmer“ ist une pièce. In einer „chambre“ steht immer ein Bett."}, {"id": "l02_021", "section": "Entrée", "fr": "une chambre", "g": "f", "ipa": "[ynʃɑ̃bʁ]", "de": "ein Schlafzimmer", "note": "Allgemeines Wort für „Zimmer“ ist une pièce. In einer „chambre“ steht immer ein Bett."}, {"id": "l02_022", "section": "Entrée", "fr": "un enfant", "g": "m", "ipa": "[ɛ̃nɑ̃fɑ̃]", "de": "ein Kind", "ex": "J'ai deux enfants.", "ex_de": "Ich habe zwei Kinder.", "note": "Achte auf die Bindung: deux‿enfants [døzɑ̃fɑ̃] · (L) infans"}, {"id": "l02_023", "section": "Entrée", "fr": "une salle de bains", "g": "f", "ipa": "[ynsaldəbɛ̃]", "de": "ein Badezimmer"}, {"id": "l02_024", "section": "Entrée", "fr": "les toilettes (f., pl.)", "fr_tts": "les toilettes", "g": "f", "ipa": "[letwalɛt]", "de": "die Toilette", "ex": "Où sont les toilettes, s'il vous plaît ?", "ex_de": "Wo sind die Toiletten, bitte?"}, {"id": "l02_025", "section": "Entrée", "fr": "un salon", "g": "m", "ipa": "[ɛ̃salɔ̃]", "de": "ein Wohnzimmer", "ex": "Célia est dans le salon.", "ex_de": "Célia ist im Wohnzimmer."}, {"id": "l02_026", "section": "Entrée", "fr": "les parents (m., pl.)", "fr_tts": "les parents", "g": "m", "ipa": "[lepaʁɑ̃]", "de": "die Eltern", "ex": "C'est la chambre de mes parents.", "ex_de": "Das ist das Schlafzimmer meiner Eltern.", "note": "(E) parents; (L) parentes"}, {"id": "l02_027", "section": "Entrée", "fr": "une cuisine", "g": "f", "ipa": "[ynkɥizin]", "de": "eine Küche"}, {"id": "l02_028", "section": "Atelier A", "fr": "un matin", "g": "m", "ipa": "[ɛ̃matɛ̃]", "de": "ein Morgen"}, {"id": "l02_029", "section": "Atelier A", "fr": "chercher qn/qc", "fr_tts": "chercher", "ipa": "[ʃɛʁʃe]", "de": "jdn./etw. suchen", "ex": "Je cherche mon portable.", "ex_de": "Ich suche mein Handy."}, {"id": "l02_030", "section": "Atelier A", "fr": "quelque chose", "ipa": "[kɛlkəʃoz]", "de": "etwas", "note": "Abkürzung: qc"}, {"id": "l02_031", "section": "Atelier A", "fr": "travailler", "ipa": "[tʁavaje]", "de": "arbeiten", "ex": "Maxime et moi, on travaille pour l'école.", "ex_de": "Maxime und ich arbeiten für die Schule.", "note": "On bedeutet »man«, in der Umgangssprache auch »wir«."}, {"id": "l02_032", "section": "Atelier A", "fr": "aujourd'hui", "ipa": "[oʒuʁdɥi]", "de": "heute", "ex": "Aujourd'hui, j'ai rendez-vous avec Alice.", "ex_de": "Heute bin ich mit Alice verabredet."}, {"id": "l02_033", "section": "Atelier A", "fr": "une commande", "g": "f", "ipa": "[ynkɔmɑ̃d]", "de": "eine Bestellung", "ex": "J'ai une commande pour monsieur Mercier.", "ex_de": "Ich habe eine Bestellung für Herrn Mercier."}, {"id": "l02_034", "section": "Atelier A", "fr": "une sœur", "g": "f", "ipa": "[ynsœʁ]", "de": "eine Schwester", "ex": "Lucie est la sœur de Maxime.", "ex_de": "Lucie ist die Schwester von Maxime."}, {"id": "l02_035", "section": "Atelier A", "fr": "saouler (fam.)", "fr_tts": "saouler", "ipa": "[sule]", "de": "nerven (ugs.)", "ex": "Tu saoules !", "ex_de": "Du nervst!"}, {"id": "l02_036", "section": "Atelier A", "fr": "des lunettes (f., pl.)", "fr_tts": "des lunettes", "g": "f", "ipa": "[delynɛt]", "de": "eine Brille", "ex": "Mon père cherche toujours ses lunettes.", "ex_de": "Mein Vater sucht immer seine Brille.", "note": "(F) des lunettes (D) eine Brille"}, {"id": "l02_037", "section": "Atelier A", "fr": "arrêter", "ipa": "[aʁɛte]", "de": "aufhören"}, {"id": "l02_038", "section": "Atelier A", "fr": "une mère", "g": "f", "ipa": "[ynmɛʁ]", "de": "eine Mutter"}, {"id": "l02_039", "section": "Atelier A", "fr": "arriver", "ipa": "[aʁive]", "de": "kommen; ankommen", "ex": "Lucie arrive.", "ex_de": "Lucie kommt (an).", "note": "(E) to arrive"}, {"id": "l02_040", "section": "Atelier A", "fr": "Est-ce que… ?", "fr_tts": "Est-ce que", "ipa": "[ɛskə]", "de": "Frageformel", "ex": "Est-ce que vous avez des enfants ?", "ex_de": "Haben Sie Kinder?"}, {"id": "l02_041", "section": "Atelier A", "fr": "On y va !", "ipa": "[ɔ̃niva]", "de": "Gehen wir!; Auf geht's!"}, {"id": "l02_042", "section": "Atelier A", "fr": "tout", "ipa": "[tu]", "de": "alles", "ex": "Vous avez tout ?", "ex_de": "Haben Sie alles? / Habt ihr alles?"}, {"id": "l02_043", "section": "Atelier A", "fr": "un frère", "g": "m", "ipa": "[ɛ̃fʁɛʁ]", "de": "ein Bruder", "note": "Wortfeld: une famille, les parents, une mère, un père, un enfant, une sœur"}, {"id": "l02_044", "section": "Atelier A", "fr": "Je ne sais pas.", "ipa": "[ʒən(ə)sɛpa]", "de": "Keine Ahnung.; Ich weiß (es) nicht."}, {"id": "l02_045", "section": "Atelier A", "fr": "Zut ! (fam.)", "fr_tts": "Zut !", "ipa": "[zyt]", "de": "Mist! (ugs.)"}, {"id": "l02_046", "section": "Atelier A", "fr": "sur", "ipa": "[syʁ]", "de": "auf; über", "ex": "– Où est mon portable ? – Sur la table.", "ex_de": "– Wo ist mein Handy? – Auf dem Tisch."}, {"id": "l02_047", "section": "Atelier A", "fr": "un garçon", "g": "m", "ipa": "[ɛ̃gaʁsɔ̃]", "de": "ein Junge; ein Bub", "ex": "Maxime est un garçon sympa.", "ex_de": "Maxime ist ein netter Junge."}, {"id": "l02_048", "section": "Atelier A", "fr": "être en retard", "ipa": "[ɛtʁɑ̃ʁətaʁ]", "de": "zu spät kommen; spät dran sein", "ex": "Je suis en retard. Pardon.", "ex_de": "Ich bin zu spät. Entschuldigung."}, {"id": "l02_049", "section": "Atelier A", "fr": "Qu'est-ce que… ?", "fr_tts": "Qu'est-ce que", "ipa": "[kɛskə]", "de": "Was …?", "ex": "Qu'est-ce que vous cherchez ?", "ex_de": "Was suchen Sie? / Was sucht ihr?"}, {"id": "l02_050", "section": "Atelier A", "fr": "maman (f.)", "fr_tts": "maman", "g": "f", "ipa": "[mamɑ̃]", "de": "Mama; Mutti"}, {"id": "l02_051", "section": "Atelier A", "fr": "regarder qc", "fr_tts": "regarder", "ipa": "[ʁəgaʁde]", "de": "etw. betrachten; etw. ansehen; etw. anschauen", "ex": "Yassine regarde un film avec Célia.", "ex_de": "Yassine schaut mit Célia einen Film."}, {"id": "l02_052", "section": "Atelier A", "fr": "sous", "ipa": "[su]", "de": "unter"}, {"id": "l02_053", "section": "Atelier A", "fr": "trouver qc", "fr_tts": "trouver", "ipa": "[tʁuve]", "de": "etw. finden", "ex": "Dans un centre commercial, on trouve tout.", "ex_de": "In einem Einkaufszentrum findet man alles."}, {"id": "l02_054", "section": "Atelier A", "fr": "une clé", "g": "f", "ipa": "[ynkle]", "de": "ein Schlüssel", "ex": "Où sont mes clés ?", "ex_de": "Wo sind meine Schlüssel?"}]}];
+    const BUILD_VERSION = "4cab6acf";
+
+    const KEYS = {
+      progress: "vt_progress_v1",
+      settings: "vt_settings_v1",
+      custom: "vt_custom_lessons_v1",
+      theme: "vt_theme_v1"
+    };
+
+    const PHOTO_PROMPT = `Extrahiere alle Vokabeln aus diesem Foto als reines, valides JSON (ohne Erklärtext) in genau diesem Schema:
+{
+  "id": "lecon_XX",
+  "title": "Leçon XX",
+  "language": "fr-FR",
+  "sections": ["Abschnitt 1", "Abschnitt 2"],
+  "cards": [
+    {
+      "id": "lXX_001",
+      "section": "Abschnitt 1",
+      "fr": "französischer Eintrag exakt wie im Buch",
+      "fr_tts": "optional, nur falls ohne Klammern/qn/qc vorgelesen werden soll",
+      "g": "m oder f (optional, weglassen wenn kein Nomen)",
+      "ipa": "[Lautschrift]",
+      "de": "deutsche Bedeutung",
+      "ex": "Beispielsatz (optional)",
+      "ex_de": "deutsche Übersetzung des Beispielsatzes (optional, immer angeben wenn ex vorhanden)",
+      "note": "Lernhinweis (optional)"
+    }
+  ]
+}`;
+
+    const store = {
+      get(k, fallback) {
+        try {
+          const raw = localStorage.getItem(k);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch { return fallback; }
+      },
+      set(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+      }
+    };
+
+    let progress = store.get(KEYS.progress, {});
+    let customLessons = store.get(KEYS.custom, []);
+    let settings = Object.assign({
+      lesson: "all", section: "all", filter: "all",
+      dir: "de2fr", count: "20", audio: "reveal",
+      speed: "1", gender: true, ipa: true
+    }, store.get(KEYS.settings, {}));
+
+    let session = null;
+    let frVoice = null;
+
+    const $ = id => document.getElementById(id);
+
+    // --- Audio (Web Speech API, iOS-Safari-tauglich) ---
+    function pickFrenchVoice() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = speechSynthesis.getVoices() || [];
+      if (!voices.length) return;
+      const fr = voices.filter(v => (v.lang || "").toLowerCase().startsWith("fr"));
+      const frFR = fr.filter(v => v.lang.toLowerCase() === "fr-fr");
+      const preferred = ["thomas", "audrey", "aurelie", "amelie", "marie"];
+      const byName = (frFR.length ? frFR : fr).find(v =>
+        preferred.some(p => v.name.toLowerCase().includes(p))
+      );
+      frVoice = byName || frFR[0] || fr[0] || null;
+    }
+
+    function cleanForTts(text) {
+      return (text || "")
+        .replace(/\(.*?\)/g, " ")
+        .replace(/\bqn\/qc\b|\bqc\b|\bqn\b/gi, " ")
+        .replace(/–/g, " ")
+        .replace(/…/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function speakFr(text) {
+      if (!("speechSynthesis" in window) || !text) return;
+      const cleaned = cleanForTts(text);
+      if (!cleaned) return;
+      const synth = window.speechSynthesis;
+      if (synth.speaking || synth.pending) synth.cancel();
+      const u = new SpeechSynthesisUtterance(cleaned);
+      u.lang = "fr-FR";
+      if (frVoice) u.voice = frVoice;
+      u.rate = parseFloat($("selSpeed").value || "1");
+      synth.speak(u);
+    }
+
+    if ("speechSynthesis" in window) {
+      pickFrenchVoice();
+      speechSynthesis.onvoiceschanged = pickFrenchVoice;
+    }
+
+    // --- Daten & Filter ---
+    function allLessons() {
+      const map = new Map();
+      BUILTIN_LESSONS.forEach(l => map.set(l.id, Object.assign({ builtin: true }, l)));
+      customLessons.forEach(l => map.set(l.id, Object.assign({ builtin: false }, l)));
+      return Array.from(map.values());
+    }
+
+    function getCardBox(id) {
+      return progress[id] ? (progress[id].box || 0) : 0;
+    }
+
+    function cardsForScope() {
+      const lId = $("selLesson").value;
+      const sec = $("selSection").value;
+      const list = [];
+      for (const l of allLessons()) {
+        if (lId !== "all" && l.id !== lId) continue;
+        for (const c of l.cards) {
+          if (sec !== "all" && c.section !== sec) continue;
+          list.push(Object.assign({ lessonTitle: l.title }, c));
+        }
+      }
+      return list;
+    }
+
+    function filteredCards() {
+      const f = $("selFilter").value;
+      return cardsForScope().filter(c => {
+        const b = getCardBox(c.id);
+        if (f === "hard") return b <= 2;
+        if (f === "new") return b === 0;
+        if (f === "box1") return b === 1;
+        return true;
+      });
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function genderClass(card) {
+      if (!$("chkGender").checked) return "";
+      if (card.g === "m") return "word-m";
+      if (card.g === "f") return "word-f";
+      return "";
+    }
+
+    // --- Setup UI ---
+    function populateLessons() {
+      const lessons = allLessons();
+      const sel = $("selLesson");
+      const prev = settings.lesson || "all";
+      sel.innerHTML = "";
+      if (lessons.length > 1) {
+        const oAll = document.createElement("option");
+        oAll.value = "all";
+        oAll.textContent = `Alle Lektionen (${lessons.length})`;
+        sel.appendChild(oAll);
+      }
+      lessons.forEach(l => {
+        const o = document.createElement("option");
+        o.value = l.id;
+        o.textContent = `${l.title} (${l.cards.length})${l.builtin ? "" : " ★"}`;
+        sel.appendChild(o);
+      });
+      sel.value = Array.from(sel.options).some(o => o.value === prev) ? prev : sel.options[0].value;
+      populateSections();
+    }
+
+    function populateSections() {
+      const lId = $("selLesson").value;
+      const secs = new Set();
+      allLessons().forEach(l => {
+        if (lId !== "all" && l.id !== lId) return;
+        (l.sections || []).forEach(s => secs.add(s));
+        l.cards.forEach(c => { if (c.section) secs.add(c.section); });
+      });
+      const sel = $("selSection");
+      const prev = settings.section || "all";
+      sel.innerHTML = `<option value="all">Alle Abschnitte</option>`;
+      secs.forEach(s => {
+        const o = document.createElement("option");
+        o.value = s;
+        o.textContent = s;
+        sel.appendChild(o);
+      });
+      sel.value = Array.from(sel.options).some(o => o.value === prev) ? prev : "all";
+      updateStats();
+    }
+
+    function saveSettings() {
+      settings = {
+        lesson: $("selLesson").value,
+        section: $("selSection").value,
+        filter: $("selFilter").value,
+        dir: $("selDir").value,
+        count: $("selCount").value,
+        audio: $("selAudio").value,
+        speed: $("selSpeed").value,
+        gender: $("chkGender").checked,
+        ipa: $("chkIpa").checked
+      };
+      store.set(KEYS.settings, settings);
+    }
+
+    function updateStats() {
+      const scope = cardsForScope();
+      const counts = [0, 0, 0, 0, 0];
+      scope.forEach(c => counts[Math.min(4, getCardBox(c.id))]++);
+      const labels = ["Neu", "Box 1", "Box 2", "Box 3", "Box 4"];
+      $("boxStats").innerHTML = counts.map((n, i) =>
+        `<div class="stat-pill"><strong>${n}</strong>${labels[i]}</div>`
+      ).join("");
+
+      const pool = filteredCards();
+      const limit = parseInt($("selCount").value, 10);
+      const take = Math.min(pool.length, limit);
+      $("matchInfo").textContent = pool.length
+        ? `${take} von ${pool.length} passenden Vokabeln in dieser Runde`
+        : "Keine Vokabeln für diesen Filter gefunden.";
+      $("btnStart").disabled = pool.length === 0;
+    }
+
+    function showView(name) {
+      $("viewSetup").classList.toggle("hidden", name !== "setup");
+      $("viewTrain").classList.toggle("hidden", name !== "train");
+      $("viewDone").classList.toggle("hidden", name !== "done");
+      $("btnBack").classList.toggle("hidden", name === "setup");
+      if (name === "setup") updateStats();
+    }
+
+    // --- Training ---
+    function buildMixedDirs(n) {
+      // Gemischte Paare garantieren 50/50-Verteilung und max. 2 gleiche Richtungen am Stück
+      const dirs = [];
+      for (let i = 0; i < n; i += 2) {
+        const pair = Math.random() < 0.5 ? ["de2fr", "fr2de"] : ["fr2de", "de2fr"];
+        dirs.push(pair[0]);
+        if (i + 1 < n) dirs.push(pair[1]);
+      }
+      return dirs;
+    }
+
+    function startRound() {
+      saveSettings();
+      const pool = filteredCards();
+      if (!pool.length) return;
+
+      // Priorität: Box 1 (schwierig) -> Box 0 (neu) -> Box 2 -> Box 3 -> Box 4
+      const order = [1, 0, 2, 3, 4];
+      const prioritized = [];
+      order.forEach(b => {
+        prioritized.push(...shuffle(pool.filter(c => getCardBox(c.id) === b)));
+      });
+
+      const limit = parseInt(settings.count, 10);
+      const selected = prioritized.slice(0, limit);
+      const mixedDirs = settings.dir === "mix" ? buildMixedDirs(selected.length) : null;
+      const chosen = selected.map((card, i) => ({
+        card,
+        dir: mixedDirs ? mixedDirs[i] : settings.dir
+      }));
+
+      session = {
+        queue: chosen,
+        totalInitial: chosen.length,
+        doneCount: 0,
+        stats: { again: 0, unsure: 0, good: 0 },
+        failedSet: new Set(),
+        revealed: false,
+        current: null
+      };
+      showView("train");
+      nextCard(true);
+    }
+
+    function nextCard(isUserGesture) {
+      if (!session.queue.length) {
+        finishRound();
+        return;
+      }
+      session.current = session.queue.shift();
+      session.revealed = false;
+
+      const { card, dir } = session.current;
+      const box = getCardBox(card.id);
+      const isFrQ = dir === "fr2de";
+
+      $("progText").textContent = `${Math.min(session.doneCount + 1, session.totalInitial)} / ${session.totalInitial}`;
+      const extra = session.queue.length + 1 - (session.totalInitial - session.doneCount);
+      $("progQueue").textContent = extra > 0 ? `+${extra} Wiederholung` : "";
+      $("progBar").style.width = `${(session.doneCount / session.totalInitial) * 100}%`;
+
+      $("badgeSection").textContent = `${card.lessonTitle} · ${card.section || ""}`.replace(/ · $/, "");
+      $("badgeBox").textContent = box === 0 ? "Neu" : `Box ${box}`;
+
+      $("promptLang").textContent = isFrQ ? "Französisch" : "Deutsch";
+      $("promptMain").textContent = isFrQ ? card.fr : card.de;
+      $("promptMain").className = "word-main " + (isFrQ ? genderClass(card) : "");
+
+      const showIpa = $("chkIpa").checked && !!card.ipa;
+      $("promptIpa").textContent = card.ipa || "";
+      $("promptIpa").classList.toggle("hidden", !(isFrQ && showIpa));
+      $("btnSpeakQ").classList.toggle("hidden", !isFrQ);
+
+      $("answerArea").classList.add("hidden");
+      $("btnReveal").classList.remove("hidden");
+      $("rateRow").classList.add("hidden");
+
+      if (isUserGesture && isFrQ && settings.audio === "always") {
+        speakFr(card.fr_tts || card.fr);
+      }
+    }
+
+    function revealCard() {
+      if (!session || session.revealed) return;
+      session.revealed = true;
+      const { card, dir } = session.current;
+      const isFrA = dir === "de2fr";
+      const showIpa = $("chkIpa").checked && !!card.ipa;
+
+      $("answerLang").textContent = isFrA ? "Französisch" : "Deutsch";
+      $("answerMain").textContent = isFrA ? card.fr : card.de;
+      $("answerMain").className = "word-main " + (isFrA ? genderClass(card) : "");
+
+      $("answerIpa").textContent = card.ipa || "";
+      $("answerIpa").classList.toggle("hidden", !(isFrA && showIpa));
+      $("btnSpeakA").classList.toggle("hidden", !isFrA);
+
+      $("answerEx").textContent = card.ex || "";
+      $("answerExDe").textContent = card.ex_de || "";
+      $("answerExDe").classList.add("hidden");
+      $("answerExHint").classList.toggle("hidden", !card.ex_de);
+      $("answerExWrap").classList.toggle("clickable", !!card.ex_de);
+      $("answerExWrap").classList.toggle("hidden", !card.ex);
+
+      $("answerNote").textContent = card.note || "";
+      $("answerNote").classList.toggle("hidden", !card.note);
+
+      $("answerArea").classList.remove("hidden");
+      $("btnReveal").classList.add("hidden");
+      $("rateRow").classList.remove("hidden");
+
+      if (settings.audio === "reveal" || (settings.audio === "always" && isFrA)) {
+        speakFr(card.fr_tts || card.fr);
+      }
+    }
+
+    function toggleExTranslation() {
+      if (!session || !session.revealed || !session.current.card.ex_de) return;
+      const hidden = $("answerExDe").classList.toggle("hidden");
+      $("answerExHint").classList.toggle("hidden", !hidden);
+    }
+
+    function rateCard(level) {
+      if (!session || !session.revealed) return;
+      const { card } = session.current;
+      const rec = progress[card.id] || { box: 0, ok: 0, bad: 0 };
+
+      if (level === "again") {
+        rec.box = 1;
+        rec.bad++;
+        session.stats.again++;
+        session.failedSet.add(card.id);
+        const offset = Math.min(session.queue.length, 2 + Math.floor(Math.random() * 2));
+        session.queue.splice(offset, 0, session.current);
+      } else if (level === "unsure") {
+        rec.box = rec.box === 0 ? 1 : (rec.box === 4 ? 3 : rec.box);
+        session.stats.unsure++;
+        if (session.failedSet.has(card.id)) session.failedSet.delete(card.id);
+        session.doneCount++;
+      } else {
+        rec.ok++;
+        session.stats.good++;
+        if (session.failedSet.has(card.id)) {
+          rec.box = Math.max(1, rec.box);
+          session.failedSet.delete(card.id);
+        } else {
+          rec.box = Math.min(4, rec.box + 1);
+        }
+        session.doneCount++;
+      }
+
+      rec.ts = Date.now();
+      progress[card.id] = rec;
+      store.set(KEYS.progress, progress);
+      nextCard(true);
+    }
+
+    function finishRound() {
+      $("progBar").style.width = "100%";
+      const s = session.stats;
+      $("doneSummary").textContent =
+        `${session.totalInitial} Vokabeln abgeschlossen · ` +
+        `Gewusst: ${s.good} · Unsicher: ${s.unsure} · Nochmal: ${s.again}`;
+      showView("done");
+    }
+
+    // --- Modal: Import / Liste / Backup ---
+    function openModal(tab) {
+      $("modalManage").classList.remove("hidden");
+      switchTab(tab || "import");
+    }
+
+    function closeModal() {
+      $("modalManage").classList.add("hidden");
+    }
+
+    function switchTab(tab) {
+      ["import", "list", "backup"].forEach(t => {
+        const cap = t[0].toUpperCase() + t.slice(1);
+        $("tab" + cap).classList.toggle("active", t === tab);
+        $("pane" + cap).classList.toggle("hidden", t !== tab);
+      });
+      if (tab === "import") renderCustomLessons();
+      if (tab === "list") renderVocabList();
+    }
+
+    function normalizeLesson(raw) {
+      if (!raw || typeof raw !== "object" || !Array.isArray(raw.cards) || !raw.cards.length) {
+        throw new Error("JSON braucht mindestens ein nicht-leeres Feld 'cards'.");
+      }
+      const id = String(raw.id || ("custom_" + Date.now())).trim();
+      const title = String(raw.title || id).trim();
+      const cards = raw.cards.map((c, idx) => {
+        if (!c.fr || !c.de) throw new Error(`Karte #${idx + 1}: 'fr' und 'de' sind Pflicht.`);
+        return {
+          id: String(c.id || `${id}_${String(idx + 1).padStart(3, "0")}`),
+          section: String(c.section || "Allgemein"),
+          fr: String(c.fr).trim(),
+          fr_tts: c.fr_tts ? String(c.fr_tts).trim() : undefined,
+          g: c.g === "m" || c.g === "f" ? c.g : undefined,
+          ipa: c.ipa ? String(c.ipa).trim() : "",
+          de: String(c.de).trim(),
+          ex: c.ex ? String(c.ex).trim() : "",
+          ex_de: c.ex_de ? String(c.ex_de).trim() : "",
+          note: c.note ? String(c.note).trim() : ""
+        };
+      });
+      const sections = Array.isArray(raw.sections) && raw.sections.length
+        ? raw.sections
+        : Array.from(new Set(cards.map(c => c.section)));
+      return { id, title, language: raw.language || "fr-FR", sections, cards };
+    }
+
+    function importLessonText(text) {
+      const msg = $("importMsg");
+      msg.className = "msg";
+      try {
+        const clean = text.trim().replace(/^```json\s*/i, "").replace(/```$/, "");
+        const parsed = normalizeLesson(JSON.parse(clean));
+        const idx = customLessons.findIndex(l => l.id === parsed.id);
+        if (idx >= 0) customLessons[idx] = parsed;
+        else customLessons.push(parsed);
+        store.set(KEYS.custom, customLessons);
+        settings.lesson = parsed.id;
+        settings.section = "all";
+        store.set(KEYS.settings, settings);
+        populateLessons();
+        renderCustomLessons();
+        $("txtImportJson").value = "";
+        msg.textContent = `✓ „${parsed.title}“ mit ${parsed.cards.length} Vokabeln importiert.`;
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = `Fehler: ${err.message}`;
+      }
+    }
+
+    function renderCustomLessons() {
+      const box = $("customLessonsList");
+      if (!customLessons.length) { box.innerHTML = ""; return; }
+      box.innerHTML = `<strong style="font-size:0.85rem;">Im Browser gespeicherte Lektionen:</strong>`;
+      customLessons.forEach(l => {
+        const row = document.createElement("div");
+        row.className = "custom-item";
+        const span = document.createElement("span");
+        span.textContent = `${l.title} (${l.cards.length})`;
+        const del = document.createElement("button");
+        del.className = "btn-secondary";
+        del.style.minHeight = "34px";
+        del.style.padding = "4px 10px";
+        del.textContent = "Entfernen";
+        del.onclick = () => {
+          customLessons = customLessons.filter(x => x.id !== l.id);
+          store.set(KEYS.custom, customLessons);
+          populateLessons();
+          renderCustomLessons();
+        };
+        row.append(span, del);
+        box.appendChild(row);
+      });
+    }
+
+    function renderVocabList() {
+      const cards = cardsForScope();
+      $("listFilterInfo").textContent = `${cards.length} Vokabeln in der aktuellen Auswahl`;
+      const body = $("vocabListBody");
+      body.innerHTML = "";
+      cards.forEach(c => {
+        const row = document.createElement("div");
+        row.className = "vlist-item";
+        const left = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = c.fr;
+        const gc = genderClass(c);
+        if (gc) strong.className = gc;
+        const sm = document.createElement("small");
+        const b = getCardBox(c.id);
+        sm.textContent = `${c.de} · ${b === 0 ? "Neu" : "Box " + b}`;
+        left.append(strong, sm);
+
+        const btn = document.createElement("button");
+        btn.className = "speak-btn";
+        btn.textContent = "🔊";
+        btn.onclick = () => speakFr(c.fr_tts || c.fr);
+        row.append(left, btn);
+        body.appendChild(row);
+      });
+    }
+
+    // --- Theme ---
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      $("btnTheme").textContent = t === "dark" ? "☀" : "☾";
+    }
+    const initTheme = store.get(KEYS.theme, null) ||
+      (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    applyTheme(initTheme);
+
+    // --- Events ---
+    $("btnTheme").onclick = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      store.set(KEYS.theme, next);
+      applyTheme(next);
+    };
+    $("btnManage").onclick = () => openModal("import");
+    $("btnList").onclick = () => openModal("list");
+    $("btnCloseManage").onclick = closeModal;
+    $("modalManage").onclick = e => { if (e.target === $("modalManage")) closeModal(); };
+    $("tabImport").onclick = () => switchTab("import");
+    $("tabList").onclick = () => switchTab("list");
+    $("tabBackup").onclick = () => switchTab("backup");
+
+    $("selLesson").onchange = () => { settings.section = "all"; populateSections(); saveSettings(); };
+    ["selSection", "selFilter", "selDir", "selCount", "selAudio", "selSpeed", "chkGender", "chkIpa"]
+      .forEach(id => $(id).onchange = () => { saveSettings(); updateStats(); });
+
+    $("btnStart").onclick = startRound;
+    $("btnRestart").onclick = startRound;
+    $("btnToSetup").onclick = () => showView("setup");
+    $("btnBack").onclick = () => {
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      showView("setup");
+    };
+
+    $("btnReveal").onclick = revealCard;
+    $("btnAgain").onclick = () => rateCard("again");
+    $("btnUnsure").onclick = () => rateCard("unsure");
+    $("btnGood").onclick = () => rateCard("good");
+    $("btnSpeakQ").onclick = () => session && speakFr(session.current.card.fr_tts || session.current.card.fr);
+    $("btnSpeakA").onclick = () => session && speakFr(session.current.card.fr_tts || session.current.card.fr);
+    $("answerExWrap").onclick = toggleExTranslation;
+    $("btnSpeakEx").onclick = e => {
+      e.stopPropagation();
+      if (session) speakFr(session.current.card.ex);
+    };
+
+    $("btnCopyPrompt").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(PHOTO_PROMPT);
+        $("importMsg").className = "msg";
+        $("importMsg").textContent = "✓ Foto-Prompt in die Zwischenablage kopiert.";
+      } catch {
+        $("txtImportJson").value = PHOTO_PROMPT;
+        $("importMsg").textContent = "Prompt ins Textfeld eingefügt – bitte manuell kopieren.";
+      }
+    };
+    $("btnDoImport").onclick = () => importLessonText($("txtImportJson").value);
+    $("fileImportJson").onchange = e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      f.text().then(importLessonText);
+      e.target.value = "";
+    };
+
+    $("btnExportBackup").onclick = () => {
+      const payload = { version: 1, exportedAt: new Date().toISOString(), progress, customLessons };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `vokabeltrainer_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      $("backupMsg").textContent = "✓ Backup heruntergeladen.";
+    };
+    $("fileImportBackup").onchange = e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      f.text().then(txt => {
+        try {
+          const data = JSON.parse(txt);
+          if (data.progress) { progress = data.progress; store.set(KEYS.progress, progress); }
+          if (Array.isArray(data.customLessons)) {
+            customLessons = data.customLessons;
+            store.set(KEYS.custom, customLessons);
+          }
+          populateLessons();
+          $("backupMsg").className = "msg";
+          $("backupMsg").textContent = "✓ Backup wiederhergestellt.";
+        } catch (err) {
+          $("backupMsg").className = "msg err";
+          $("backupMsg").textContent = `Fehler: ${err.message}`;
+        }
+      });
+      e.target.value = "";
+    };
+    $("btnResetProgress").onclick = () => {
+      if (!confirm("Gesamten Lernstand wirklich löschen?")) return;
+      progress = {};
+      store.set(KEYS.progress, progress);
+      updateStats();
+      $("backupMsg").textContent = "Lernstand zurückgesetzt.";
+    };
+
+    // Tastaturkürzel für PC
+    document.addEventListener("keydown", e => {
+      if (!$("modalManage").classList.contains("hidden")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+      if ($("viewTrain").classList.contains("hidden")) return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+
+      const k = e.key.toLowerCase();
+      if ((e.code === "Space" || e.key === "Enter") && !session.revealed) {
+        e.preventDefault();
+        revealCard();
+      } else if (session.revealed && k === "1") rateCard("again");
+      else if (session.revealed && k === "2") rateCard("unsure");
+      else if (session.revealed && k === "3") rateCard("good");
+      else if (k === "v" && (session.revealed || session.current.dir === "fr2de")) {
+        speakFr(session.current.card.fr_tts || session.current.card.fr);
+      } else if (k === "b" && session.revealed && session.current.card.ex) {
+        speakFr(session.current.card.ex);
+      } else if (k === "u" && session.revealed && session.current.card.ex_de) {
+        toggleExTranslation();
+      }
+    });
+
+    // Init
+    $("buildTag").textContent = `v${BUILD_VERSION}`;
+    $("selFilter").value = settings.filter;
+    $("selDir").value = settings.dir;
+    $("selCount").value = settings.count;
+    $("selAudio").value = settings.audio;
+    $("selSpeed").value = settings.speed;
+    $("chkGender").checked = !!settings.gender;
+    $("chkIpa").checked = !!settings.ipa;
+    populateLessons();
+
+    // Service Worker nur unter HTTPS aktivieren; lokal (localhost/HTTP) alte SWs & Caches leeren
+    if ("serviceWorker" in navigator) {
+      if (location.protocol === "https:") {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      } else {
+        navigator.serviceWorker.getRegistrations()
+          .then(regs => regs.forEach(r => r.unregister()))
+          .catch(() => {});
+        if ("caches" in window) {
+          caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+        }
+      }
+    }
+  </script>
+</body>
+</html>
